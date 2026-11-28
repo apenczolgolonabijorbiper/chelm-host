@@ -1,3 +1,32 @@
+# PR reliability scheduling — 2026-11-28
+
+The successful [baseline shard 3 job](https://github.com/apenczolgolonabijorbiper/chelm-host/actions/runs/46136059443/job/140952196397)
+took 37m 50s. It ran the same 44-case subset three times at concurrency 2
+(about 16m 53s total), once at concurrency 4 (4m 34s), once serially (7m 43s),
+then every selected file separately (7m 38s). Setup/extraction/dependencies
+account for the remaining time. Each supported pass took roughly 5m 34s–5m 44s.
+
+PR runs now use the `regression` profile: one complete concurrency-2 pass per
+file, split over the same four disjoint shards of one integrity-checked package.
+Manual dispatch retains the `reliability` profile with three required passes,
+concurrency comparisons, individual-file runs, ten standalone MCP attempts and
+capacity/provider measurements. The final gate receives the expected profile
+from the workflow; it cannot accept one-pass evidence as full qualification.
+Attempt/file/operation deadlines and failure retention are unchanged. The MCP
+workflow and regular release Windows/IIS checks remain separate coverage.
+
+A newer commit cancels obsolete PR comparisons on the same ref. Manual runs
+retain their previous cancellation policy. New Windows timing and coverage
+results must be read from the tested revision's CI; the baseline job establishes
+only the earlier workload. This change reduces repeated PR work; it does not
+claim faster individual product operations or resolve historical reset causes.
+
+The focused Windows gate also retains the original synchronous cleanup case
+names and explicitly selects asynchronous timeout/caller-death/normal-error
+cleanup cases. A renamed test cannot silently remove required Windows coverage.
+
+---
+
 # Issue 53 implementation and evidence boundaries
 
 Tracks VI-024 (#49), VI-023 (#50), VI-022 (#51) and VI-018 (#52).

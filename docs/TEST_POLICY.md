@@ -65,24 +65,38 @@ The Windows reliability comparison workflow builds one tested ZIP on Ubuntu
 Node 24, then starts four Windows Node 24 jobs as soon as that ZIP is available.
 Each job verifies the checksum/inventory/hashes and tests a disjoint file subset
 selected by `--shard INDEX/4` from the sorted complete file list (round robin).
-Each subset has three required concurrency-2 attempts, within 600 seconds each,
-plus retained concurrency-4/1 diagnostics and a required individual run of each
-assigned file. Shard 1 also requires ten standalone MCP attempts, bounded at
-180 seconds each, and runs the Windows capacity/provider measurements.
+The trigger selects an explicit qualification profile:
 
-The final coverage job requires all four summaries, the same package/manifest
-identity, the complete disjoint test inventory, every supported attempt passing
-without skips, every file passing individually and all ten standalone MCP passes.
-No failed required attempt can be hidden by a later pass. Comparisons are within
-a subset; they are not a new unsharded full-suite concurrency comparison. Routine
-release CI still covers Node 22.12 as described above. Use this supplemental
-workflow for process supervision, remote transport, benchmark or scheduling
-changes, or dispatch it manually. Its configuration is not observed acceptance.
+| Trigger | Profile | Required concurrency-2 passes per file | Extra comparisons |
+| --- | --- | --- | --- |
+| Pull request | `regression` | One | None |
+| Manual dispatch | `reliability` | Three | Concurrency 4/1, individual-file runs, ten standalone MCP attempts on shard 1 and capacity/provider measurements |
+
+Both profiles retain the 600-second attempt bound, complete file inventory,
+every attempt and failure, and the same package/manifest identity across all
+four shards. The coverage command receives the expected profile explicitly;
+regression evidence cannot satisfy a manual reliability gate. Both modes reject
+missing/overlapping files, filtered tests, failed/skipped attempts, mixed packages
+and report tampering. Manual mode additionally requires every assigned file to
+pass individually and all ten standalone MCP attempts to pass.
+
+Routine release CI still runs focused Windows/real IIS checks and broad
+Linux/macOS validation. PR reliability jobs have a 20-minute job allowance;
+manual reliability retains 90 minutes. These are aggregate allowances, not
+increased attempt bounds. A newer PR commit cancels obsolete runs on that ref;
+manual qualifications are not automatically cancelled by that policy.
+
+Use **Actions → Windows reliability comparison → Run workflow** for the complete
+manual qualification. A one-pass PR result is regression coverage and cannot be
+reported as the three-pass reliability qualification. Its configuration alone
+is not observed acceptance.
 
 For equivalent local subset runs, invoke `node tools/run-tests.mjs --shard 1/4
---repeat 3 --concurrency 2`, then repeat for 2/4, 3/4 and 4/4 using separate report
-directories or labels. Reports include the complete and selected file inventories.
-`--file` and `--shard` cannot be combined.
+--repeat 1 --concurrency 2` for PR coverage or `--repeat 3` for manual supported
+passes, then repeat for 2/4, 3/4 and 4/4 with separate report directories or labels.
+The manual qualifier also runs the extra comparisons listed above. Reports
+include the complete and selected file inventories; `--file` and `--shard` cannot
+be combined. See [timing evidence and limits](WINDOWS_RELIABILITY.md).
 
 For comparison, master cd14af4's successful Windows Node 22 suite took 277 seconds
 at concurrency 4, with 999 seconds of summed per-test elapsed time. Those are

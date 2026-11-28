@@ -5,7 +5,12 @@ import json
 from pathlib import Path
 
 
-def check(root, count=4):
+def check(root, count=4, profile='reliability'):
+    # The invoking workflow chooses the required policy. Evidence cannot weaken
+    # a manual qualification merely by declaring itself a PR regression run.
+    if profile not in {'regression', 'reliability'}:
+        raise ValueError('Unsupported coverage profile')
+    repeats = 1 if profile == 'regression' else 3
     summaries = sorted(Path(root).rglob('windows-qualification.json'))
     if len(summaries) != count:
         raise ValueError('Missing or extra shard summaries')
@@ -14,7 +19,7 @@ def check(root, count=4):
     for path in summaries:
         value = json.loads(path.read_text())
         index, total = map(int, value['shard'].split('/'))
-        if (value['profile'] != 'reliability' or total != count or
+        if (value['profile'] != profile or total != count or
                 index not in range(1, count + 1) or index in seen_shards):
             raise ValueError('Invalid or duplicate shard')
         seen_shards.add(index)
@@ -58,11 +63,22 @@ def check(root, count=4):
         comparisons = {entry['label']: entry for entry in value['comparisons']}
         if len(comparisons) != len(value['comparisons']):
             raise ValueError('Duplicate comparison labels')
-        supported = required(comparisons['supported'], 3, selected)
+        expected_labels = {'supported'}
+        if profile == 'reliability':
+            expected_labels.update({'qualification-concurrency-4', 'qualification-concurrency-1'})
+            if index == 1:
+                expected_labels.add('mcp-standalone')
+        if set(comparisons) != expected_labels:
+            raise ValueError('Missing or unexpected comparison coverage')
+        supported = required(comparisons['supported'], repeats, selected)
         policy = supported['policy']
-        if (policy['concurrency'] != 2 or policy['repeat'] != 3 or policy.get('name') or
+        if (policy['concurrency'] != 2 or policy['repeat'] != repeats or policy.get('name') or
                 policy['attempt-ms'] != 600000 or policy.get('shard', '1/1') != value['shard']):
             raise ValueError('Supported policy mismatch')
+        if profile == 'regression':
+            if value['individual_files']:
+                raise ValueError('Unexpected regression individual-file reports')
+            continue
         for concurrency in (4, 1):
             result = report(comparisons['qualification-concurrency-' + str(concurrency)])
             if result['test_files'] != selected or len(result['attempts']) != 1:
@@ -83,12 +99,13 @@ def check(root, count=4):
                 raise ValueError('Standalone MCP selection mismatch')
     if sorted(covered) != inventory:
         raise ValueError('Incomplete or overlapping suite coverage')
-    return {'shards': count, 'test_files': len(inventory), 'required_passes_per_file': 3,
+    return {'profile': profile, 'shards': count, 'test_files': len(inventory), 'required_passes_per_file': repeats,
             'archive_sha256': identity[0], 'manifest_sha256': identity[1]}
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('reports', type=Path)
+    parser.add_argument('--profile', choices=['regression', 'reliability'], default='reliability')
     args = parser.parse_args()
-    print(json.dumps(check(args.reports), indent=2))
+    print(json.dumps(check(args.reports, profile=args.profile), indent=2))

@@ -36,7 +36,7 @@ function fixture(t) {
   return {base, pidFile, script};
 }
 for (const run of [ownedProcess, ownedProcessAsync]) {
-test(`${run.name}: timeout after child startup kills descendants and preserves unrelated sentinel`, async t => {
+test(run===ownedProcess ? 'Owned timeout occurs after child startup, kills descendants, preserves unrelated sentinel' : `${run.name}: timeout after child startup kills descendants and preserves unrelated sentinel`, async t => {
   const f = fixture(t), sentinel = spawn(process.execPath, ['-e','setInterval(()=>{},1000)'], {stdio:'ignore'});
   t.after(() => sentinel.kill());
   const started = Date.now();
@@ -51,7 +51,7 @@ test(`${run.name}: timeout after child startup kills descendants and preserves u
   assert(Date.now() - started < 8000);
   assert(alive(sentinel.pid));
 });
-test(`${run.name}: abrupt caller termination leaves supervisor able to clean its owned child tree`, async t => {
+test(run===ownedProcess ? 'Abrupt caller termination leaves supervisor able to clean its owned child tree' : `${run.name}: abrupt caller termination leaves supervisor able to clean its owned child tree`, async t => {
   const f = fixture(t), caller = path.join(f.base, 'caller.mjs');
   fs.writeFileSync(caller, `import {${run.name}} from ${JSON.stringify(new URL('../tools/owned-process.mjs', import.meta.url).href)};
     await ${run.name}(process.execPath,${JSON.stringify([f.script,f.pidFile])},{timeout:30000,phase:'abrupt caller'});`);
@@ -63,7 +63,7 @@ test(`${run.name}: abrupt caller termination leaves supervisor able to clean its
   await until(() => pids.every(pid => !alive(pid)));
   await closed(port);
 });
-test(`${run.name}: normal success and thrown error preserve exit/output and remove descendants`, async t => {
+test(run===ownedProcess ? 'Owned normal success and thrown error preserve exit/output and remove descendants' : `${run.name}: normal success and thrown error preserve exit/output and remove descendants`, async t => {
   const f=fixture(t);
   const normal = await run(process.execPath, [f.script,f.pidFile,'success'], {timeout:3000});
   assert.equal(normal.status, 0, normal.stderr); assert.equal(normal.stdout, 'done');
