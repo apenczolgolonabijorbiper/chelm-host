@@ -9,6 +9,11 @@ files to return, use [the issue #11 operator runbook](ISSUE_11_ACCEPTANCE.md).
 
 ## E-1: Windows/IIS HTTPS service
 
+For isolated hosted IIS HTTPS/ARR verification of the packaged backend, use
+[HTTPS_PROXY_ACCEPTANCE.md](HTTPS_PROXY_ACCEPTANCE.md). It creates its own test
+site/runtime and checks service and proxy logs. It does not certify the owner's
+deployed network or OAuth client registration; the target check below still applies.
+
 Follow REMOTE_WORKERS.md to install the persistent loopback service and IIS ARR
 HTTPS proxy. Run tools/Test-IisIdentity.ps1 on the Windows Server 2022 target;
 retain its JSON output. Record Windows edition/build, Node/Python/Git versions,
@@ -22,8 +27,10 @@ $env:CHELM_WORKER_TOKEN = '<credential from your secret store>'
 node tools/probe-remote.mjs --url https://golem.example/mcp --token-env CHELM_WORKER_TOKEN --output remote-probe.json
 ```
 
-Expected: JSON `ok: true`, 11 worker tools, three prompts, successful read-only
-work listing. The report records the installed SDK version and server identity,
+Expected: JSON `ok: true`, compatible schemas for all 11 file-worker operations,
+the three file-worker prompts matching the probe's package, and successful read-only
+work listing. Additional tools/prompts are allowed. Use the same verified package
+on both machines. The report records the installed SDK version and server identity,
 without tokens, work contents or server paths. A wrong token must give HTTP 401;
 a principal without runtime permission must give HTTP 403. Confirm the origin
 allowlist and inspect server/proxy logs for secret or observation leakage.
@@ -36,6 +43,13 @@ client's authorization flow and record issuer/client registration and refresh.
 Do not put tokens in service JSON or SudoLang prompts.
 
 ## E-2: Reference workstation performance
+
+Use [the issue #3 runbook](ISSUE_3_ACCEPTANCE.md) to collect a fresh, checksummed
+bundle with repeated timings, complete staged suite reports, machine/load and
+package identities. Its service command can be launched by the actual consuming
+service to measure operations under that account. A declared context or matching
+account does not by itself prove reference-machine or service invocation provenance.
+The individual benchmark commands below remain available for diagnostics.
 
 On the reference Windows workstation, use the exact supported, verified harness 0.13.0:
 

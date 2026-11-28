@@ -1,8 +1,9 @@
-Provider runtimes (config 3): use `chelm_memory_*` MCP tools or `chelm memory-worker`, worker contract 3 and `prompts/memory-worker-once.sudo.md`. Stage only semantic `changes.json`; no graph editing. See docs/MEMORY_PROVIDERS.md. The legacy file-worker procedure below applies only to config-2 runtimes.
-
 # Configure remote cognitive workers
 
-Machine A hosts the application, Chelm 1.3 and verified harness **0.13.0**. Machine
+Provider runtimes (config 3): use `chelm_memory_*` MCP tools or `chelm memory-worker`, worker contract 3 and `prompts/memory-worker-once.sudo.md`. Stage only semantic `changes.json`; no graph editing. See [MEMORY_PROVIDERS.md](MEMORY_PROVIDERS.md). The file-worker procedure below applies only to config-2 runtimes.
+
+Machine A hosts the application, a verified Chelm release and a feature-qualified
+harness from its harness-compatibility.json (0.13.0 is the deterministic reference). Machine
 B needs an MCP-capable agent and inference access. Native HTTP clients need no
 Chelm, harness, Python, Git, SMB share or access to files on A. The optional stdio
 bridge needs Node and this package's shipped dependencies on B, but no harness.
@@ -30,7 +31,9 @@ node C:/Golem/chelm-host/bin/chelm.mjs migrate --runtime C:/GolemData/MyApp --ap
 The last two commands are alternatives. Cutover archives old local host metadata
 and configuration, never deletes share contents, and leaves memory commits intact.
 It writes runtime configuration schema 2 with remote worker defaults. Update
-`harness.root` to the verified 0.13.0 folder. Then:
+`harness.root` to the verified, approved harness folder. For upgrades of current
+config-2/3 runtimes use [HARNESS_COMPATIBILITY.md](HARNESS_COMPATIBILITY.md),
+including its drained-runtime preview/apply procedure. Then:
 
 ```powershell
 node C:/Golem/chelm-host/bin/chelm.mjs verify --runtime C:/GolemData/MyApp
@@ -237,6 +240,11 @@ Do not serve private runtime directories as static IIS content.
 
 ## Acceptance evidence
 
+The staged suite exercises a real TLS reverse proxy. A separate packaged Windows
+check provisions an isolated IIS HTTPS/ARR site and inspects its actual access
+logs. See [HTTPS_PROXY_ACCEPTANCE.md](HTTPS_PROXY_ACCEPTANCE.md) for commands,
+coverage and the distinction between fixture evidence and target deployment.
+
 See [EXTERNAL_ACCEPTANCE.md](EXTERNAL_ACCEPTANCE.md) for the target IIS proxy,
 reference workstation, two-machine inference and consumer checks. Run the
 read-only `tools/probe-remote.mjs` from a worker machine to capture actual
@@ -248,4 +256,4 @@ the owner service between requests. It also kills publication fixture processes
 immediately before and after Git CAS. `remote-phases-<platform>.json` records
 per-tool wall times and JSON payload sizes; inference time, provider token use
 and cost are explicitly unknown. These are deterministic fixtures on one machine.
-They do not certify an IDE/provider, TLS deployment or unattended approval policy.
+They do not certify an IDE/provider, the owner's TLS deployment or unattended approval policy.
