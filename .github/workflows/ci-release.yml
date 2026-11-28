@@ -14,12 +14,14 @@ concurrency:
   cancel-in-progress: true
 jobs:
   package:
+    name: Prepare release ZIP
     uses: ./.github/workflows/build-package.yml
     with:
       os: ubuntu-latest
       node: '24'
       publish-package: true
   validate:
+    name: Validate platform (${{ matrix.os }}, Node 22.12.0)
     strategy:
       fail-fast: false
       matrix:
@@ -29,6 +31,7 @@ jobs:
       os: ${{ matrix.os }}
       node: '22.12.0'
   windows:
+    name: Validate Windows package (Node ${{ matrix.node }})
     needs: package
     runs-on: windows-2022
     timeout-minutes: 20
@@ -85,6 +88,7 @@ jobs:
           path: dist/windows/
           if-no-files-found: warn
   release:
+    name: Publish versioned ZIP, checksum and evidence
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v'))
     needs: [package, validate, windows]
     runs-on: ubuntu-latest
