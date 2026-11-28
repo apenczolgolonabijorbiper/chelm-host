@@ -10,7 +10,11 @@ See [Node runtime cutover](NODE_RUNTIME.md) for candidate CI and release orderin
 
 ## Historical qualification (Chelm 1.4.x)
 
-# Harness compatibility qualification
+The remainder of this document records the Chelm 1.4.x policy and results.
+Its version floors and approval matrix are historical; use the Node cutover
+policy above and the current machine-readable catalog for Chelm 1.5.0.
+
+### Harness compatibility qualification
 
 `harness-compatibility.json` is the production approval catalog. An entry approves
 specific release bytes and specific features. The qualification minimum is
@@ -37,6 +41,37 @@ instance, never application data. Missing contracts/capabilities yield
 `unsupported`; production operations refuse unapproved features. The archive is
 checked during preparation; runtime verification checks the trusted manifest and
 every extracted file, including missing, additional and linked files.
+
+## Application-owned installers
+
+`harness_supported` is a descriptive summary, not a version-range expression.
+Do not compare a selected package against that string. Likewise,
+`RELEASE.json.provenance.harness_release_sha256` identifies the deterministic
+build reference; it is not the only permitted runtime package identity.
+
+Before installing or replacing a host, delegate compatibility preflight to the
+incoming verified host package:
+
+```powershell
+node "$DeliveryRoot\bin\chelm.mjs" verify --harness "$RepoRoot\vendor\golem-harness"
+if ($LASTEXITCODE -ne 0) { throw 'Incoming host rejected the selected Harness; installation stopped.' }
+```
+
+`$DeliveryRoot` must name the unpacked host delivery containing `RELEASE.json`,
+not a source checkout without that manifest. Use the actual application-owned
+Harness path if it differs. Require the command
+to succeed before changing vendor files or runtime configuration. Its JSON
+`selected_harness` result identifies the selected version and trusted manifest,
+reports per-feature status and validates extracted package integrity. A config-3
+application must also require `selected_harness.features.memory_provider.status`
+to be `pass`; cognition users must require the corresponding `cognitive_tasks`
+feature. `supported_harness_versions` and the approved catalog may be used for
+diagnostic messages, but checking membership alone does not verify package bytes
+or feature contracts. Leave failed preflight diagnostic output visible.
+
+After installation, verify the actual runtime and use the explicit drained
+upgrade process below. Do not weaken preflight, edit a released package's
+catalog/manifest, or interpret a successful candidate run as production approval.
 
 ## Test and promote
 
@@ -125,6 +160,7 @@ from the endpoint versions; releases in gaps remain unapproved until qualified.
 | 0.13.2 | pass | pass | pass | 76 | [report](evidence/harness-compatibility/0.13.2.json) |
 | 0.13.3 | pass | pass | pass | 76 | [report](evidence/harness-compatibility/0.13.3.json) |
 | 0.14.0 | pass | pass | pass | 76 | [report](evidence/harness-compatibility/0.14.0.json) |
+| 0.15.0 | pass | pass | pass | 92 | [report](evidence/harness-compatibility/0.15.0.json) |
 
 All advertised rows passed without failed, cancelled or skipped cases. The tested
 feature floors are 0.11.0 for file workers, 0.12.0 for cognition/learning and

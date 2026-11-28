@@ -153,7 +153,7 @@ python3 tools/build-release.py --harness "$CHELM_HARNESS_ROOT" --provider-harnes
 ```
 
 The builder runs all Chelm tests and applicable harness backend conformance before
-creating dist/chelm-host-1.4.0.zip and its .sha256. Releases have one chelm-host/
+creating dist/chelm-host-1.5.0.zip and its .sha256. Releases have one chelm-host/
 folder and an exhaustive RELEASE.json. GitHub Actions performs the same checks
 on Windows, Linux and macOS; a v* tag publishes the validated ZIP and checksum.
 

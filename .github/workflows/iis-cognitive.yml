@@ -19,6 +19,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   package:
+    name: Build ZIP for IIS acceptance (Ubuntu, Node 22.12.0)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -45,6 +46,7 @@ jobs:
             host/dist/node-reference.json
           if-no-files-found: error
   iis:
+    name: Verify cognition and memory providers (IIS and IIS Express)
     needs: package
     runs-on: windows-2022
     steps:

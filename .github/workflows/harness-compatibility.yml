@@ -22,6 +22,7 @@ permissions:
   actions: read
 jobs:
   plan:
+    name: Select Harness versions for compatibility checks
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -47,6 +48,7 @@ jobs:
           matrix=$(python tools/harness-qualification-plan.py "$CANDIDATE")
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
   qualify:
+    name: Harness ${{ matrix.version }} compatibility (${{ matrix.approved && 'approved' || 'candidate' }})
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 20

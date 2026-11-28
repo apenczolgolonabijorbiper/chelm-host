@@ -7,6 +7,32 @@
 - No graph/evidence rewrite is performed. Stop old Python indexers before cutover.
 - Production publication is blocked until official Harness 0.16.0 is qualified and promoted.
 
+# Chelm-host 1.4.1 — Harness 0.15.0 approval and installer preflight
+
+Set the maintained qualification minimum to 0.11.0; omit obsolete older jobs
+and reject below-minimum manual candidates before package access.
+
+Retain the current master's packaged HTTPS/IIS ARR acceptance, reference-machine
+acceptance collector and MCP diagnostics. Windows PR regression consumes one
+Linux-built ZIP in four disjoint Node 24 shards with one complete 600-second
+pass per shard and an exact coverage gate. Manual qualification retains three
+supported passes and all concurrency/individual-file/MCP/benchmark diagnostics.
+PR MCP checks use two repetitions per scenario group; manual dispatch retains
+ten and the full load comparison. Supervised test runs report progress without
+changing child cleanup or failure handling. Installer migration checks use the
+supervised CLI budget and IIS probes wait for static readiness before mutating work.
+
+Approve the official Harness 0.15.0 package after 92 passing qualification cases
+against published host 1.4.0, including cognizer routing, file workers, cognition,
+providers and cross-package upgrade/checkpoint checks. Retain its exact archive
+and manifest identities and keep the build reference at 0.13.0.
+
+Application-owned upgrade scripts must not parse the descriptive
+`harness_supported` field or mistake the build-reference provenance hash for the
+only allowed runtime. Document delegation to the incoming delivery's `chelm verify`
+command with selected-package integrity and feature checks. This release does not
+modify an application's external PowerShell upgrade script.
+
 # Chelm-host 1.4.0 — preferred cognizer routing and qualified compatibility
 
 ## Preferred cognizer dispatch (#59)

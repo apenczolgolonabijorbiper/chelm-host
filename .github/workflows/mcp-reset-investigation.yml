@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   investigate:
+    name: Diagnose MCP resets (${{ matrix.os }}, Node ${{ matrix.node }})
     timeout-minutes: 25
     strategy:
       fail-fast: false
