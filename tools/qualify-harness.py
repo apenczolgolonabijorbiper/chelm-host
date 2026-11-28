@@ -29,6 +29,7 @@ def qualify(version, output, archive=None, sha256=None, reference_archive=None):
     known = version in catalog['approved_releases']
     report = {'schema_version':1, 'recorded_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),
               'host_version':(ROOT / 'VERSION').read_text().strip(), 'host_revision':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip() if (ROOT/'.git').exists() else None,
+              'validation_only':json.loads((ROOT/'compatibility.json').read_text()).get('validation_only',False),
               'platform':sys.platform, 'node':subprocess.check_output(['node','--version'],text=True).strip(),
               'python':sys.version.split()[0], 'version':version, 'approved_at_start':known,
               'checkpoint':catalog['checkpoint_policy'], 'required':catalog['requirements'], 'features':{}}
@@ -50,7 +51,7 @@ def qualify(version, output, archive=None, sha256=None, reference_archive=None):
             report['package'] = identity
             report['phase']='contract discovery'
             save()
-            detected = json.loads(subprocess.check_output(['node',str(ROOT/'tools/probe-harness.mjs'),str(engine),sys.executable],text=True))
+            detected = json.loads(subprocess.check_output(['node',str(ROOT/'tools/probe-harness.mjs'),str(engine)],text=True))
             report['detected'] = detected
             for feature, req in catalog['requirements'].items():
                 missing = [f'contract {k}={v}' for k,v in req['contracts'].items() if detected['contracts'].get(k)!=v]
@@ -116,9 +117,10 @@ def qualify(version, output, archive=None, sha256=None, reference_archive=None):
                     check(feature,'adapter',['node','--test','--test-reporter=tap',str(engine/'adapters/conformance/adapter.test.mjs')],
                           {'GOLEM_ADAPTER':json.dumps(['node',str(stage/'lib/backend.mjs')])})
                     # Reopen populated data and upgrade reference -> tested package in both configs.
-                    reference = temp/'reference'
-                    with contextlib.redirect_stdout(io.StringIO()):
-                        downloader.prepare(reference, catalog['reference_version'], archive=reference_archive)
+                    reference = engine if version==catalog['reference_version'] else temp/'reference'
+                    if reference!=engine:
+                        with contextlib.redirect_stdout(io.StringIO()):
+                            downloader.prepare(reference, catalog['reference_version'], archive=reference_archive)
                     check(feature,'upgrade',['node','--test','--test-reporter=tap','tests/harness-upgrade.test.mjs'],
                           {'CHELM_HARNESS_ROOT':str(reference),'CHELM_UPGRADE_HARNESS_ROOT':str(engine)})
                 if report['features'][feature]['status']=='pending':

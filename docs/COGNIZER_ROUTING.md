@@ -9,8 +9,8 @@ absent or disabled; Shem is never selected automatically.
 Available from **Chelm 1.4.0**. Published Chelm 1.3.1 does not accept the
 setting. Negotiate `version.capabilities` and the routing tool definitions before
 using these examples. The deterministic release reference is published Harness
-0.13.0. The approval catalog retains file workers from 0.11.0, cognition from
-0.12.0 and providers from 0.13.0 for its explicitly listed releases through
+0.16.0. The approval catalog retains file workers from 0.11.0, cognition from
+0.12.0 and providers from 0.16.0 for its explicitly listed releases through
 0.14.0; routing never widens those feature approvals. Shem must negotiate the published routing capability and supported
 contracts before consumer rollout; a host release alone does not implement Shem. See [Harness compatibility](HARNESS_COMPATIBILITY.md).
 

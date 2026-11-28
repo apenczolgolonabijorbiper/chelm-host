@@ -77,7 +77,7 @@ def qualify(package, harness, output, profile='qualification', shard=None):
 
         if profile in {'smoke', 'focused'}:
             subprocess.run(['node', str(stage / 'bin/chelm.mjs'), 'verify',
-                            '--harness', str(harness), '--python', sys.executable],
+                            '--harness', str(harness)],
                            cwd=stage, env=env, check=True)
             cases = ['Independent authenticated MCP client completes and reconnects to the same snapshot/result contract']
             if profile == 'focused':

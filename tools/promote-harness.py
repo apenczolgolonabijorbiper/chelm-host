@@ -13,6 +13,8 @@ downloader=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(downloader)
 
 def validate(report,catalog,identity):
+    if report.get('validation_only'):
+        raise ValueError('Validation-only CI trust cannot be promoted; qualify the official archive independently')
     if report.get('status') not in ('pass','unsupported') or report.get('required')!=catalog['requirements']:
         raise ValueError('Qualification failed or requirements changed; rerun qualification')
     if any(report.get('package',{}).get(k)!=identity[k] for k in ('version','archive_sha256','manifest_sha256')):

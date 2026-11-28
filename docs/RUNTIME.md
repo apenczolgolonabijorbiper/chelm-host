@@ -37,7 +37,7 @@ for measured checks, platform checks awaiting CI, and deviations.
   "runtime_id": "4b0f1f2e-6a52-4f7e-9d0e-1d2f3a4b5c6d",
   "label": "real",
   "sandbox": {"resettable": false},
-  "harness": {"root": "../../vendor/golem-harness", "node": "node", "python": "py", "git": "git"},
+  "harness": {"root": "../../vendor/golem-harness", "node": "node", "git": "git"},
   "instance": {"path": "instance", "git_identity": {"name": "chelm-host", "email": "chelm-host@local"}},
   "intake": {"subject_header": "subject_id", "max_observation_chars": 3500, "max_message_chars": 4000, "question_source": "chelm-conversation", "oversize": "truncate", "kind_sets": {}},
   "conversation": {"tail": 200},
@@ -48,11 +48,11 @@ for measured checks, platform checks awaiting CI, and deviations.
 ```
 
 - `RT-4` `instance.path` MAY point outside the runtime root (adoption of an existing instance in place).
-- `RT-5` `harness.python`, `harness.node` and `harness.git` are executables invoked as configured (a launcher such as `py` on Windows is allowed). Chelm-host adds no interpreter flags of its own.
+- `RT-5` `harness.node` and `harness.git` are executables invoked as configured (a launcher such as `py` on Windows is allowed). Chelm-host adds no interpreter flags of its own.
 
 ### 4.4 Instantiation by the application
 
-- `RT-10` `chelm init --runtime <dir> --harness <dir> [--label <text>] [--instance-path <rel>] [--sandbox] [--purpose <file>] [--profile <dir>]` creates the runtime directory (refuses a non-empty one) and writes the configuration. It initializes the instance with the harness initializer in the canonical layout (`init-instance.py --root <instance>`, adding `--profile` when `--profile` is given). With `--purpose`, the file's text replaces `instance/purpose.md`. With `--profile <dir>`, the directory's `default.md`, optional section files and optional `vocabulary.json` (vocabulary version 2) replace the initializer's stub under `profiles/`, and `golem.config.json` selects them (configuration wrapper version 1, `docs/APPLICATION_PROFILES.md`). It then runs `memory-tool validate`, `git init -q`, `git add -A` and `git -c user.name=<cfg> -c user.email=<cfg> commit -q -m "init: fresh instance"`, so the purpose, configuration and profile files are committed before the first claim, as the harness requires. Finally it creates the host directories, verifies, and publishes the read model.
+- `RT-10` `chelm init --runtime <dir> --harness <dir> [--label <text>] [--instance-path <rel>] [--sandbox] [--purpose <file>] [--profile <dir>]` creates the runtime directory (refuses a non-empty one) and writes the configuration. It initializes the instance with the harness initializer in the canonical layout (`init-instance.mjs --root <instance>`, adding `--profile` when `--profile` is given). With `--purpose`, the file's text replaces `instance/purpose.md`. With `--profile <dir>`, the directory's `default.md`, optional section files and optional `vocabulary.json` (vocabulary version 2) replace the initializer's stub under `profiles/`, and `golem.config.json` selects them (configuration wrapper version 1, `docs/APPLICATION_PROFILES.md`). It then runs `memory-tool validate`, `git init -q`, `git add -A` and `git -c user.name=<cfg> -c user.email=<cfg> commit -q -m "init: fresh instance"`, so the purpose, configuration and profile files are committed before the first claim, as the harness requires. Finally it creates the host directories, verifies, and publishes the read model.
 - `RT-11` `chelm adopt --runtime <dir> --harness <dir> --instance <existing instance> [--subject-header <key>] [--conversation <jsonl>] [--intake-stores <dir or file list>] [--requests <json>]` attaches an existing instance in place, without modifying it. Steps:
   1. Validate the instance (`memory-tool validate`). It MUST be a canonical instance of a supported harness version (graph schema 2, hypotheses schema 1, `instance/purpose.md`). Otherwise `adopt` refuses with `instance_incompatible` and the first validator line. Older instances are not converted (harness 0.9.1 rule). The application archives them and starts with `init`, and MAY bring the observations over with `import-sources` (inbox and evidence only; they are pending again).
   2. Require a clean protocol state: `recovery_required` false and no held lease.

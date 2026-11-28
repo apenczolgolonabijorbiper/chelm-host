@@ -36,9 +36,6 @@
         "node": {
           "type": "string"
         },
-        "python": {
-          "type": "string"
-        },
         "git": {
           "type": "string"
         }
@@ -46,7 +43,6 @@
       "required": [
         "root",
         "node",
-        "python",
         "git"
       ],
       "additionalProperties": false

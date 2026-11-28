@@ -28,7 +28,7 @@ const commandVersion = (exe, args) => {
 let benchmarkError;
 try {
   const root = path.join(base, 'runtime');
-  await initialize(root, { harness, python: process.env.GOLEM_PYTHON ?? (process.platform === 'win32' ? 'py' : 'python3') });
+  await initialize(root, { harness });
   const cfg = config(root), inst = cfg.instance.path;
   // Disposable capacity repositories must not spawn detached maintenance that
   // can retain Windows directory handles while the benchmark removes them.
@@ -81,7 +81,7 @@ try {
   const report = { schema_version: 1, recorded_at: new Date().toISOString(), harness_version: JSON.parse(fs.readFileSync(path.join(harness,'RELEASE.json'))).version,
     environment: { platform: process.platform, release: os.release(), arch: os.arch(), cpu_model: os.cpus()[0]?.model,
       cpus: os.cpus().length, total_memory_bytes: os.totalmem(), load_average: os.loadavg(), node: process.version,
-      python: commandVersion(cfg.harness.python, ['--version']), git: commandVersion(cfg.harness.git, ['--version']) },
+      git: commandVersion(cfg.harness.git, ['--version']) },
     fixture: { sources: graphLimits.sources, entities: graphLimits.entities, claims: graphLimits.claims,
       subjects: 10000, conversation_turns: 100000, committed_tree_bytes: treeBytes, exact_64_mib_accepted: true, over_64_mib_refused: true },
     method: 'Synthetic generated host runtime; no inference. Regeneration excludes validator/statistics; deep refresh includes both, reported separately. Samples run sequentially after fixture setup. Results characterize this machine, not the reference workstation.',

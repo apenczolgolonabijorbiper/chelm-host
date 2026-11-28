@@ -10,6 +10,8 @@ on:
       - 'lib/cognitive.mjs'
       - 'lib/read-model.mjs'
   workflow_dispatch:
+env:
+  CHELM_VALIDATE_CANDIDATE: ${{ (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && '1' || '' }}
 permissions:
   contents: read
 concurrency:
@@ -31,13 +33,16 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
-      - run: python tools/prepare-harness.py --destination ../harness-release
+      - run: python tools/prepare-ci-harness.py --destination ../harness-release
       - name: Build the complete validated package
         run: python tools/build-release.py --harness ../harness-release --provider-harness ../harness-release
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: iis-cognitive-package
-          path: host/dist/chelm-host-*.zip
+          path: |
+            host/dist/chelm-host-*.zip
+            host/dist/harness-candidate.zip
+            host/dist/node-reference.json
           if-no-files-found: error
   iis:
     needs: package
@@ -54,7 +59,7 @@ jobs:
         with:
           name: iis-cognitive-package
           path: dist
-      - run: python tools/prepare-harness.py --destination ../harness-release
+      - run: python tools/prepare-ci-harness.py --destination ../harness-release --archive dist/harness-candidate.zip --identity dist/node-reference.json
       - name: Verify cognitive task completion and concurrent C# file readers under IIS
         shell: powershell
         run: |

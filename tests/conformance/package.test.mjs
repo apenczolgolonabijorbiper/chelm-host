@@ -125,7 +125,7 @@ test('VF-7: packaged service probe completes a synthetic lease under the executi
   fs.writeFileSync(config, JSON.stringify({
     runtime: path.join(base, 'runtime'),
     harness,
-    python: process.env.GOLEM_PYTHON ?? (process.platform === 'win32' ? 'py' : 'python3'),
+
     git: 'git'
   }));
   const r = ownedProcess(process.execPath, [path.join(source, 'tools/service-probe.mjs'), config], {

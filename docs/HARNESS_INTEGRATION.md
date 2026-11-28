@@ -1,6 +1,8 @@
-Provider integration API 2 is opt-in and pinned to the published 0.13.0 package; see [MEMORY_PROVIDERS.md](MEMORY_PROVIDERS.md). Config-2 and config-3 use the same verified release.
-
-Current integration: exact 0.13.0, purpose-guidance-v2 for every run (including purpose-only). `profile install` uses the native transactional source lifecycle; profile mirrors can include purpose.md. See REMOTE_WORKERS.md for cutover.
+The planned Node runtime cutover requires Harness 0.16.0+ with provider API 2.
+The source catalog has no production approvals until the official release is
+qualified. PR CI uses an explicitly isolated candidate. See [Node runtime cutover](NODE_RUNTIME.md).
+Config-2 and config-3 select the same verified package. Purpose-guidance-v2 binds
+every run, including purpose-only instances; profile installation remains native.
 
 # Harness Integration
 
@@ -12,10 +14,10 @@ for measured checks, platform checks awaiting CI, and deviations.
 
 Chelm-host calls the harness exactly as the reference consumer does today. It also takes over the layout, capability and policy checks that the consumer does not do.
 
-- `HAR-1` For config-2 runtimes, validation, indexing, retrieval and statistics MUST be the harness CLI: `node <harness>/processor/memory-tool.mjs validate --root <dir> [--previous <graph>]`, `... stats --root <dir>`, `... context --root <dir> [options of APP-33]`, and `<python> <harness>/processor/process.py --root <instance>`. Chelm-host MUST NOT re-implement them or import harness modules in-process, except for the public cognitive core/session validators and reference adapter
+- `HAR-1` For config-2 runtimes, validation, retrieval and statistics MUST use the harness CLI: `node <harness>/processor/memory-tool.mjs validate --root <dir> [--previous <graph>]`, `... stats --root <dir>`, `... context --root <dir> [options of APP-33]`. Indexing uses the public `processor/index-core.cjs` synchronous `index(instance,{log})`. Chelm-host MUST NOT re-implement them or import private harness modules in-process. Public initialization/index modules are permitted, along with the public cognitive core/session validators and reference adapter
   openCognition/publishLearning methods described below, to read the harness version and release hashes, and to call `requireCapabilities` from `server/core-policies.mjs` if the backend is built on the harness adapter template (`docs/APPLICATION_PROFILES.md`).
 - `HAR-1a` Config-3 provider runtimes use only the public provider/validation/transfer/cognition modules listed in `MEMORY_PROVIDERS.md` for canonical retrieval, logical validation, change sets, export and derived views. This explicitly permits the versioned public module integration API 2. JSON initialization/indexing and physical lifecycle remain host operations. Private Harness imports and copied validators remain prohibited. The host independently enforces exact candidate, source, policy, lease, base and receipt publication.
-- `HAR-2` Initialization MUST use `<python> <harness>/processor/init-instance.py --root <instance> [--profile]`, never a copy of its templates. (0.10.0 has no `--legacy-layout`.)
+- `HAR-2` Initialization MUST use the public `initialize(instance,{profile})` from `processor/init-instance.mjs` (CLI: `node processor/init-instance.mjs --root <instance> [--profile]`), never a copy of its templates. (0.10.0 has no `--legacy-layout`.)
 - `HAR-3` Layout: Chelm-host MUST take the purpose and hypotheses paths from the `layout` object reported by `memory-tool validate` (`purpose_path`, `hypotheses_path`; in 0.10.0 always `instance/purpose.md` and `memory/hypotheses.json`) and use them everywhere: read model, storage backend protocol files, merge. It MUST NOT keep a fallback to the historical `persona/` paths. An instance that fails layout resolution or uses graph schema 1 is refused with `instance_incompatible` (see `RT-11`). Note for the vendor: `docs/PROCESSING.md` and `docs/ADAPTERS.md` of 0.10.0 still mention historical layouts. `docs/INSTANCE_LAYOUT.md` and `server/instance-layout.mjs` are authoritative.
 - `HAR-4` Storage backend: Chelm-host MUST ship a Git backend that satisfies adapter contract v1 (`status`, `claim`, `renew`, `validate`, `commit`, `release-error`) with the semantics in `docs/ADAPTERS.md`, and passes the harness conformance suite (`adapters/conformance/adapter.test.mjs` with `GOLEM_ADAPTER` as a JSON command array) with every applicable test passing.
   - It MUST implement and advertise `candidate-validation-v1`, `purpose-guidance-v2` and `profile-install-v1` and `core-policies-v2`. The last two include immutable claim guidance (`memory/runs/<run>.guidance.json` committed with the claim, `guidance_identity` returned and enforced in the journal at commit), strict hypotheses and dependency validation in the candidate, and refusal of completion when profile, configuration or vocabulary changed in a commit during the lease. `docs/ANALYSIS_WORKFLOW.md` forbids silently using a backend without them when policies are selected. If a capability is missing (for example an older backend), `next` refuses with `capability_missing` when the instance selects a profile or vocabulary.
@@ -32,7 +34,7 @@ Chelm-host calls the harness exactly as the reference consumer does today. It al
 
 ---
 
-Cognitive task integration consumes public Harness 0.13.0 core/session validators
+Cognitive task integration consumes public Harness 0.16.0 core/session validators
 and the reference adapter's openCognition/publishLearning methods from the exact
 verified published ZIP. The same production loader is exercised by local and
 HTTP MCP conformance; no source checkout or engine injection is needed.

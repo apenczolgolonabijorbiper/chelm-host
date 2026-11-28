@@ -11,6 +11,8 @@ on:
       publish-package:
         type: boolean
         default: false
+env:
+  CHELM_VALIDATE_CANDIDATE: ${{ (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && '1' || '' }}
 permissions:
   contents: read
 jobs:
@@ -32,8 +34,8 @@ jobs:
           python-version: '3.12'
       - name: Install locked runtime dependencies
         run: npm ci --ignore-scripts
-      - name: Download and verify published Harness 0.13.0
-        run: python tools/prepare-harness.py --version 0.13.0 --destination ../harness-release
+      - name: Download and verify Harness reference
+        run: python tools/prepare-ci-harness.py --destination ../harness-release
       - name: Build with all Chelm and harness backend conformance tests
         run: python tools/build-release.py --harness ../harness-release --provider-harness ../harness-release
       - name: Measure provider boundary and explicit oversized refusal

@@ -54,3 +54,10 @@ test('only the empty untracked indexer lock is operational state',t=>{
   assert.equal(instanceDrafts(f.instance).length,1);
   fs.writeFileSync(path.join(f.instance,'ordinary.md'),'draft');assert.equal(instanceDrafts(f.instance).length,2);
 });
+
+test('Node indexer registers are operational state but arbitrary or tracked files are drafts',t=>{
+  const f=fixture(t),dir=path.join(f.instance,'.golem-indexer-locks');fs.mkdirSync(dir,{recursive:true});
+  const name=process.pid+'-00000000-0000-4000-8000-000000000001',p=path.join(dir,name);fs.writeFileSync(p,'1\n');
+  assert.deepEqual(instanceDrafts(f.instance),[]);fs.writeFileSync(p,'not an indexer ticket');assert.equal(instanceDrafts(f.instance).length,1);
+  fs.writeFileSync(p,'1\n');git(f.instance,'add','.golem-indexer-locks/'+name);assert.equal(instanceDrafts(f.instance).length,1);
+});

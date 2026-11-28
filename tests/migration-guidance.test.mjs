@@ -20,6 +20,7 @@ function legacy(f) {
   // v0.2.0 config defaults: current synthetic instance/harness paths only;
   // no consumer data or claim that an untouched historical runtime was executed.
   const config=path.join(f.root,'chelm.runtime.json'),raw=JSON.parse(fs.readFileSync(config));
+  raw.harness.python='legacy-python-not-used';
   raw.schema_version=1;delete raw.remote;delete raw.observability;
   raw.delegation={enabled:true,share_root:null,reservation_hours:8,participants:[]};
   fs.writeFileSync(config,JSON.stringify(raw));assert(legacyConfig(raw));return config;

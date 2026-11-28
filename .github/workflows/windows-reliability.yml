@@ -3,6 +3,8 @@ on:
   pull_request:
     paths: ['tools/owned-process.*', 'lib/remote*.mjs', 'tools/benchmark-capacity.mjs', 'tools/benchmark-provider.mjs', 'tools/run-tests.mjs', 'tools/qualify-windows-reliability.py', 'tools/check-windows-reliability.py', 'tools/test-windows-reliability.py', 'tests/test-policy.test.mjs', 'tests/owned-process.test.mjs', 'tests/migration-guidance.test.mjs', '.github/workflows/windows-reliability.yml']
   workflow_dispatch:
+env:
+  CHELM_VALIDATE_CANDIDATE: ${{ (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && '1' || '' }}
 permissions:
   contents: read
 concurrency:
@@ -38,7 +40,7 @@ jobs:
         with:
           name: chelm-release
           path: dist
-      - run: python tools/prepare-harness.py --version 0.13.0 --destination ../harness-release
+      - run: python tools/prepare-ci-harness.py --destination ../harness-release --archive dist/harness-candidate.zip --identity dist/node-reference.json
       - name: Verify assigned Windows files under the selected policy
         shell: powershell
         run: |

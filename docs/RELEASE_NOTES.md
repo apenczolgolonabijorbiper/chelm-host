@@ -1,3 +1,12 @@
+# Chelm-host 1.5.0 — Node runtime cutover (pending Harness release)
+
+- Node 22.12+ and Git are the installed runtime dependencies; Python is maintainer tooling.
+- Use verified Harness 0.16.0+ public initializer and synchronous index core directly.
+- Remove `--python` and the runtime `harness.python` configuration field.
+- Retire qualification of older Harness versions; retain feature-based qualification for future releases.
+- No graph/evidence rewrite is performed. Stop old Python indexers before cutover.
+- Production publication is blocked until official Harness 0.16.0 is qualified and promoted.
+
 # Chelm-host 1.4.0 — preferred cognizer routing and qualified compatibility
 
 ## Preferred cognizer dispatch (#59)

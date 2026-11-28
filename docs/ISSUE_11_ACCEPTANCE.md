@@ -31,14 +31,14 @@ if (Test-Path C:/GolemAcceptance/chelm-host) { throw 'Choose a fresh test folder
 Expand-Archive -LiteralPath $Archive -DestinationPath C:/GolemAcceptance
 ```
 
-- Use the deterministic reference harness 0.13.0 for this isolated config-2
+- Use the deterministic reference harness 0.16.0 for this isolated config-2
   file-worker fixture. Other releases require explicit file-worker approval in
   the selected host's harness-compatibility.json; this is not an exact-version
   requirement for every Chelm deployment. With Python available:
 
 ```powershell
 $Pkg = 'C:/GolemAcceptance/chelm-host'
-python "$Pkg/tools/prepare-harness.py" --version 0.13.0 --destination C:/GolemAcceptance/golem-harness
+python "$Pkg/tools/prepare-harness.py" --version 0.16.0 --destination C:/GolemAcceptance/golem-harness
 node "$Pkg/integration/install-dependencies.mjs"
 ```
 
