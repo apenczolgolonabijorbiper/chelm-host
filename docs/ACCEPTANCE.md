@@ -1,3 +1,40 @@
+# Windows PR regression scope — 2026-11-28
+
+The revised supplemental workflow runs every packaged Windows test file once
+across four disjoint shards, with the existing concurrency-2 and 600-second
+attempt policy. Manual dispatch retains three supported passes and the complete
+concurrency/individual-file/MCP/benchmark qualification. The coverage gate takes
+an explicit expected profile and rejects weaker or mixed-mode evidence.
+See [baseline 37m 50s workload and scope](WINDOWS_RELIABILITY.md).
+The one-pass PR check is not the full manual reliability qualification.
+
+The focused release gate's three synchronous cleanup test names remain stable;
+asynchronous cleanup cases are explicitly required too. The earlier PR #73
+Windows Node 24 gate failed because its old name selector could not find a
+renamed case, despite the selected tests passing. That failed run remains a
+failure; the correction requires those cases by name rather than dropping them.
+New platform results remain pending until observed for the revised commit.
+
+---
+
+# MCP investigation scheduling — 2026-11-28
+
+Job [140995977083](https://github.com/apenczolgolonabijorbiper/chelm-host/actions/runs/45896467652/job/140995977083)
+passed in 22m 15s: standalone repetitions 3m 16s, before-idle repetitions
+4m 20s, after-idle repetitions 4m 21s and the source suite 9m 55s.
+The source suite passed 170 tests with seven package-only skips; it is not a
+complete staged acceptance. Its measured 594.6 seconds nearly exhausted the
+unchanged 600-second attempt budget.
+
+The revised PR workflow selects current Node 24 on Windows/Linux, two repetitions
+per scenario group and no full-suite comparison. Manual dispatch preserves ten
+repetitions, historical Node controls and the full load comparison. The runner
+adds progress messages while retaining supervised cleanup and failure evidence.
+See [scope and manual invocation](MCP_RESET_INVESTIGATION.md). New Windows timings
+remain pending until CI is observed; the earlier job does not certify this change.
+
+---
+
 # Reference-machine acceptance collection (#3)
 
 The collector and [operator runbook](ISSUE_3_ACCEPTANCE.md) now retain repeated
