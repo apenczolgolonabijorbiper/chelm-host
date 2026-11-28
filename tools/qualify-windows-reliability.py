@@ -1,8 +1,9 @@
 """Verify one release ZIP and run focused or extended Windows checks.
 
 This optional qualification supplements the ordinary staged release gates.
-Serial/parallel suite failures are retained diagnostics; every individual file
-must pass. Extended comparisons use the default 600-second attempt bound.
+PR regression checks cover every file once. Manual reliability qualification
+retains repeated passes, concurrency diagnostics and individual-file runs.
+All comparisons use the existing 600-second attempt bound.
 """
 import argparse
 import hashlib
@@ -19,8 +20,8 @@ import zipfile
 def qualify(package, harness, output, profile='qualification', shard=None):
     shard_index, shard_count = 1, 1
     if shard is not None:
-        if profile != 'reliability' or not re.fullmatch(r'[1-9]\d*/[1-9]\d*', shard):
-            raise ValueError('Shards require the reliability profile and INDEX/COUNT')
+        if profile not in {'regression', 'reliability'} or not re.fullmatch(r'[1-9]\d*/[1-9]\d*', shard):
+            raise ValueError('Shards require a regression/reliability profile and INDEX/COUNT')
         shard_index, shard_count = map(int, shard.split('/'))
         if shard_index > shard_count:
             raise ValueError('Invalid shard')
@@ -86,6 +87,9 @@ def qualify(package, harness, output, profile='qualification', shard=None):
                     'Owned timeout occurs after child startup, kills descendants, preserves unrelated sentinel',
                     'Abrupt caller termination leaves supervisor able to clean its owned child tree',
                     'Owned normal success and thrown error preserve exit/output and remove descendants',
+                    'ownedProcessAsync: timeout after child startup kills descendants and preserves unrelated sentinel',
+                    'ownedProcessAsync: abrupt caller termination leaves supervisor able to clean its owned child tree',
+                    'ownedProcessAsync: normal success and thrown error preserve exit/output and remove descendants',
                     'SEC-2: paths reject traversal, drives, reserved Git and links',
                     'CON-2: launching a CLI through an OS path alias still emits JSON',
                     'NFR-1: unloaded Windows profiles use the actual OS SID and fail closed on lookup errors',
@@ -107,6 +111,12 @@ def qualify(package, harness, output, profile='qualification', shard=None):
 
         failures = []
         subset = ['--shard', shard] if shard else []
+        if profile == 'regression':
+            # Complete Windows coverage once per PR; exhaustive repeats and
+            # scheduling comparisons remain the explicit manual qualification.
+            if run('supported', [*subset, '--concurrency', '2', '--repeat', '1'], 'comparisons'):
+                raise RuntimeError('Required Windows regression attempt failed')
+            return
         if profile == 'reliability':
             # Three independent complete passes of this disjoint file subset.
             # No deadline is enlarged and a failed attempt cannot be retried away.
@@ -135,8 +145,8 @@ if __name__ == '__main__':
     parser.add_argument('--package', required=True, type=Path)
     parser.add_argument('--harness', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
-    parser.add_argument('--profile', choices=['qualification', 'smoke', 'focused', 'reliability'], default='qualification')
-    parser.add_argument('--shard', help='Disjoint sorted-file subset INDEX/COUNT (reliability profile only)')
+    parser.add_argument('--profile', choices=['qualification', 'smoke', 'focused', 'regression', 'reliability'], default='qualification')
+    parser.add_argument('--shard', help='Disjoint sorted-file subset INDEX/COUNT (regression/reliability profiles)')
     args = parser.parse_args()
     if os.name != 'nt':
         parser.error('Windows qualification requires Windows')

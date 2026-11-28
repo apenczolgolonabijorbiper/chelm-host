@@ -4,10 +4,14 @@ Set the maintained qualification minimum to 0.11.0; omit obsolete older jobs
 and reject below-minimum manual candidates before package access.
 
 Retain the current master's packaged HTTPS/IIS ARR acceptance, reference-machine
-acceptance collector and MCP diagnostics. Windows reliability consumes one
-Linux-built ZIP in four disjoint Node 24 shards, retains the 600-second attempt
-limit and checks complete coverage. Installer migration checks use the supervised
-CLI budget and IIS probes wait for static readiness before mutating work.
+acceptance collector and MCP diagnostics. Windows PR regression consumes one
+Linux-built ZIP in four disjoint Node 24 shards with one complete 600-second
+pass per shard and an exact coverage gate. Manual qualification retains three
+supported passes and all concurrency/individual-file/MCP/benchmark diagnostics.
+PR MCP checks use two repetitions per scenario group; manual dispatch retains
+ten and the full load comparison. Supervised test runs report progress without
+changing child cleanup or failure handling. Installer migration checks use the
+supervised CLI budget and IIS probes wait for static readiness before mutating work.
 
 Approve the official Harness 0.15.0 package after 92 passing qualification cases
 against published host 1.4.0, including cognizer routing, file workers, cognition,
