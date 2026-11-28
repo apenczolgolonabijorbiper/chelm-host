@@ -15,6 +15,8 @@ on:
     - cron: '27 6 * * *'
   pull_request:
     paths: ['harness-compatibility.json', 'compatibility.json', 'provider-compatibility.json', 'lib/**', 'bin/**', 'schemas/**', 'integration/**', 'package*.json', 'tests/**', 'tools/**', '.github/workflows/harness-compatibility.yml']
+env:
+  CHELM_VALIDATE_CANDIDATE: ${{ (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && '1' || '' }}
 permissions:
   contents: read
   actions: read
@@ -50,7 +52,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    continue-on-error: ${{ !matrix.approved }}
+    continue-on-error: ${{ !matrix.approved && !matrix.required }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
@@ -73,6 +75,14 @@ jobs:
           GH_TOKEN: ${{ secrets.HARNESS_QUALIFICATION_TOKEN || github.token }}
         run: |
           args=()
+          if python -c "import json,sys; sys.exit(0 if json.load(open('compatibility.json')).get('pending_reference') else 1)"; then
+            python tools/prepare-ci-harness.py --destination ../harness-reference
+            pending_version=$(python -c "import json; print(json.load(open('compatibility.json'))['pending_reference']['version'])")
+            args=(--reference-archive dist/harness-candidate.zip)
+            if [[ "$SELECTED_VERSION" == "$pending_version" ]]; then
+              args+=(--archive dist/harness-candidate.zip)
+            fi
+          fi
           if [[ -n "$ARTIFACT_ID" && "$SELECTED_VERSION" == "$CANDIDATE" ]]; then
             [[ "$ARTIFACT_ID" =~ ^[0-9]+$ && "$EXPECTED_SHA256" =~ ^[a-f0-9]{64}$ ]]
             gh api "repos/apenczolgolonabijorbiper/golem14-harness/actions/artifacts/$ARTIFACT_ID/zip" > /tmp/build-artifact.zip

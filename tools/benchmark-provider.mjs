@@ -19,7 +19,7 @@ const samples=[];
 const measure=async fn=>{const at=performance.now();const value=await fn();return {elapsed_ms:performance.now()-at,value};};
 try{
  for(const [name,count,entities,claims]of [['small',20,10,40],['large',1000,1000,4000]]){
-   const root=file(base,name),startup=await measure(()=>initialize(root,{harness,python:process.env.GOLEM_PYTHON??'python3'}));
+   const root=file(base,name),startup=await measure(()=>initialize(root,{harness}));
    const cfg0=config(root),inst=cfg0.instance.path;git(inst,['config','gc.auto','0']);git(inst,['config','maintenance.auto','false']);
    await upgradeMemory(root,cfg0,{harness:candidateHarness,apply:true});const cfg=config(root),state=syntheticState(count,{entities,claims});
    for(const [p,text]of state.notes){fs.mkdirSync(path.dirname(file(inst,p)),{recursive:true});fs.writeFileSync(file(inst,p),text);}

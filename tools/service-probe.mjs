@@ -27,7 +27,7 @@ function call(command, input, extras = []) {
     '--input', '-'
   ] : [])];
   const r = ownedProcess(process.execPath, args, {
-    python: settings.python,
+
     input: input ? JSON.stringify(input) : undefined,
     encoding: 'utf8',
     timeout: Math.min(60000, remaining),
@@ -52,7 +52,7 @@ if (process.argv[3] === '--refresh') {
   process.exit(0);
 }
 try {
-  call(['init'], null, ['--harness', settings.harness, '--python', settings.python, '--git', settings.git]);
+  call(['init'], null, ['--harness', settings.harness, '--git', settings.git]);
   call(['verify']);
   if (settings.provider) {
     const selected = call(['memory', 'upgrade'], null, ['--harness', settings.harness, '--apply']);

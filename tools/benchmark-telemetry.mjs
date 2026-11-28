@@ -50,7 +50,7 @@ if (args.includes('--scenario')) {
   try {
     const root=path.join(base,'runtime');
     const init=spawnSync(process.execPath,[path.join(source,'bin/chelm.mjs'),'init','--runtime',root,
-      '--harness',path.resolve(option('--harness')),'--python',process.env.GOLEM_PYTHON??(process.platform==='win32'?'py':'python3')],{encoding:'utf8'});
+      '--harness',path.resolve(option('--harness'))],{encoding:'utf8'});
     if(init.status!==0)throw Error(init.stdout+init.stderr);
     const config=path.join(root,'chelm.runtime.json'), cfg=JSON.parse(fs.readFileSync(config)),reads=[];
     // Warm both code paths, then alternate order to avoid a one-way warm-up bias.

@@ -13,14 +13,14 @@ statements, not automatically verified hardware provenance.
 
 Use the verified Chelm candidate/release, its locked dependencies, Node >=22.12,
 Python >=3.12 and Git. Keep both packages outside the web root. Use the published
-reference Harness 0.13.0 for this deterministic build measurement; this is a
+reference Harness 0.16.0 for this deterministic build measurement; this is a
 benchmark fixture selection, not a restriction of deployment compatibility.
 Other approved Harness versions remain supported by their qualified features.
 
 ```powershell
 $Pkg = 'C:/GolemAcceptance/chelm-host'
 $Harness = 'C:/GolemAcceptance/golem-harness'
-python "$Pkg/tools/prepare-harness.py" --version 0.13.0 --destination $Harness
+python "$Pkg/tools/prepare-harness.py" --version 0.16.0 --destination $Harness
 node "$Pkg/integration/install-dependencies.mjs"
 # Select the same Python executable for all phases, including the benchmarks.
 $env:GOLEM_PYTHON = (Get-Command python).Source

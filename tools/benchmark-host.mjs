@@ -57,7 +57,7 @@ const measured = {
 try {
   for (let n = 0; n < samples; n++) {
     const runtime = path.join(base, 'run-' + n);
-    call(['init'], runtime, null, ['--harness', harness, '--python', python]);
+    call(['init'], runtime, null, ['--harness', harness]);
     measured.submit.push(call(['submit'], runtime, {
       subject_id: 'synthetic',
       groups: Array.from({

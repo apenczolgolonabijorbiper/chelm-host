@@ -107,7 +107,7 @@ class QualificationTests(unittest.TestCase):
             self.assertFalse(qualifier.qualify('0.10.0',output))
             report = json.loads((Path(output)/'0.10.0.json').read_text())
             self.assertEqual(report['phase'],'version-policy')
-            self.assertIn('minimum 0.11.0',report['diagnostic'])
+            self.assertIn('minimum '+json.loads((qualifier.ROOT/'harness-compatibility.json').read_text())['minimum_harness_version'],report['diagnostic'])
             self.assertNotIn('package',report)
 
     def test_failed_stale_or_different_package_evidence_cannot_be_promoted(self):
@@ -122,6 +122,46 @@ class QualificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'conformance'):promoter.validate(report,catalog,identity)
         report['required']={'new_contract':1}
         with self.assertRaisesRegex(ValueError,'requirements'):promoter.validate(report,catalog,identity)
+
+    def test_candidate_validation_archive_cannot_be_published(self):
+        gate = self.load('assert-publishable')
+        with tempfile.TemporaryDirectory() as directory:
+            archive = Path(directory)/'chelm-host-test.zip'
+            for manifest, compatibility in [({'validation_only':True},{}), ({},{'validation_only':True}), ({},{'pending_reference':{'version':'0.16.0'}})]:
+                with zipfile.ZipFile(archive,'w') as package:
+                    package.writestr('chelm-host/RELEASE.json',json.dumps(manifest))
+                    package.writestr('chelm-host/compatibility.json',json.dumps(compatibility))
+                with self.assertRaisesRegex(ValueError,'cannot be published'):
+                    gate.check(directory)
+            with zipfile.ZipFile(archive,'w') as package:
+                package.writestr('chelm-host/RELEASE.json','{}')
+                package.writestr('chelm-host/compatibility.json','{}')
+            self.assertEqual(gate.check(directory),archive)
+
+    def test_ci_artifact_is_bound_to_source_and_archive_before_trust_changes(self):
+        helper=self.load('prepare-ci-harness')
+        fixture=PublishedPackageTests('test_extract_exact_bytes_and_refuse_existing_destination')
+        fixture.setUp();self.addCleanup(fixture.doCleanups)
+        pending={'version':'0.13.0','source_commit':'a'*40}
+        compatibility={'pending_reference':pending}
+        (fixture.root/'compatibility.json').write_text(json.dumps(compatibility))
+        (fixture.root/'harness-compatibility.json').write_text(json.dumps({'requirements':{'file_worker':{}}}))
+        (fixture.root/'provider-compatibility.json').write_text('{}')
+        report={**fixture.pinned,'source_commit':'b'*40,'validation_only':True}
+        proof=fixture.root/'identity.json';proof.write_text(json.dumps(report))
+        with patch.object(helper,'ROOT',fixture.root),patch.dict(__import__('os').environ,{'CHELM_VALIDATE_CANDIDATE':'1'}):
+            with self.assertRaisesRegex(ValueError,'pinned source'):
+                helper.main(fixture.root/'out',fixture.archive,proof)
+            report['source_commit']=pending['source_commit'];report['archive_sha256']='0'*64;proof.write_text(json.dumps(report))
+            with self.assertRaisesRegex(ValueError,'archive hash mismatch'):
+                helper.main(fixture.root/'out',fixture.archive,proof)
+            self.assertEqual(json.loads((fixture.root/'compatibility.json').read_text()),compatibility)
+            self.assertFalse((fixture.root/'out').exists())
+
+    def test_ci_only_qualification_cannot_be_promoted(self):
+        promoter=self.load('promote-harness')
+        with self.assertRaisesRegex(ValueError,'Validation-only'):
+            promoter.validate({'validation_only':True},{},{})
 
 if __name__ == '__main__':
     unittest.main()

@@ -25,7 +25,6 @@ $webRoot = Join-Path $probeRoot 'web'
 $privateRoot = Join-Path $probeRoot 'private'
 $port = Get-Random -Minimum 48000 -Maximum 59000
 $nodeExe = (Get-Command node).Source
-$pythonExe = (Get-Command python).Source
 $gitExe = (Get-Command git).Source
 $destination = [System.IO.Path]::GetFullPath($Output)
 $expressProcess = $null
@@ -34,7 +33,7 @@ try {
   Expand-Archive -LiteralPath ([System.IO.Path]::GetFullPath($HostZip)) -DestinationPath $probeRoot
   $package = Join-Path $probeRoot 'chelm-host'
   Copy-Item -LiteralPath ([System.IO.Path]::GetFullPath($HarnessRoot)) -Destination (Join-Path $probeRoot 'golem-harness') -Recurse
-  $settings = @{ runtime=(Join-Path $privateRoot 'runtime'); harness=(Join-Path $probeRoot 'golem-harness'); python=$pythonExe; git=$gitExe; provider=[bool]$MemoryProvider }
+  $settings = @{ runtime=(Join-Path $privateRoot 'runtime'); harness=(Join-Path $probeRoot 'golem-harness');  git=$gitExe; provider=[bool]$MemoryProvider }
   $settingsPath = Join-Path $probeRoot 'probe-config.json'
   [System.IO.File]::WriteAllText($settingsPath,($settings | ConvertTo-Json),[System.Text.UTF8Encoding]::new($false))
   $script = Join-Path $package 'tools/service-probe.mjs'

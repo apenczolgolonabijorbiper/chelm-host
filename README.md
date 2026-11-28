@@ -2,10 +2,10 @@
 
 Chelm-host is where the Golem lives: a local and remote-worker host for
 [Golem XIV Harness](https://github.com/apenczolgolonabijorbiper/golem14-harness).
-**1.4.1** supports the approved Harness releases and per-feature
-contracts in [the compatibility matrix](docs/HARNESS_COMPATIBILITY.md); **0.13.0**
-remains the deterministic build reference. App/read-model contracts
-remain v1; worker and runtime configuration contracts are v2.
+**1.5.0 (in preparation)** requires the Node-based Harness 0.16.0+ contracts.
+Official-release qualification is pending; PR CI validates the pinned candidate
+and publication remains blocked. See [Node runtime cutover](docs/NODE_RUNTIME.md).
+App/read-model contracts remain v1; worker and runtime configuration contracts are v2.
 
 It supplies intake, conversation records, committed memory views, transactional
 Git processing, local worker CLI/MCP, owner-hosted remote MCP workers, source transfer, request
@@ -19,12 +19,12 @@ older published packages do not accept the new setting. Absent/disabled policy r
 
 ## Requirements
 
-Node >=22.12, Python >=3.12, Git. Release ZIPs contain source and the npm lockfile, without node_modules. The installer restores production dependencies for remote MCP using npm (included with standard Node installations). Source checkouts use `npm ci --omit=dev --ignore-scripts`; no pip installation. Windows, Linux and macOS
+Node >=22.12 and Git. Python >=3.12 is used only by maintainer build/test tools. Release ZIPs contain source and the npm lockfile, without node_modules. The installer restores production dependencies for remote MCP using npm (included with standard Node installations). Source checkouts use `npm ci --omit=dev --ignore-scripts`; no pip installation. Windows, Linux and macOS
 are CI targets. Use the same OS identity for a lease owner across worker calls.
 
 ## Install and initialize
 
-Download chelm-host-1.4.1.zip and its adjacent checksum from Releases. Check the
+After the coordinated release, download chelm-host-1.5.0.zip and its adjacent checksum from Releases. Check the
 checksum before extraction. Install from the clean extracted chelm-host folder:
 
 ```sh
@@ -59,8 +59,8 @@ files; npm lockfile integrity checks downloaded dependencies. The generated rece
 binds direct dependency versions to the lockfile; it does not rehash dependency
 contents on every host verification. `--force` rebuilds them from the lockfile.
 
-On Windows use quoted paths, for example `"C:/Private/Golem runtime"`; the Python
-launcher `py` is the default. Use `--python <executable>` at init to override it.
+On Windows use quoted paths, for example `"C:/Private/Golem runtime"`; installation and runtime use Node 22.12+ and Git.
+Python is needed only for maintainer build/test/qualification tooling.
 Keep runtimes outside both vendor packages and outside public version control.
 Sandbox initialization requires `--sandbox` and a `sandbox` path segment.
 
@@ -146,14 +146,14 @@ See [app contract](docs/CONTRACT_APP.md), [runtime layout](docs/RUNTIME.md),
 
 ```sh
 # Download the exact published, checksum-pinned harness package.
-python3 tools/prepare-harness.py --version 0.13.0 --destination ../harness-release
+python3 tools/prepare-harness.py --version 0.16.0 --destination ../harness-release
 export CHELM_HARNESS_ROOT=../harness-release
 npm test
 python3 tools/build-release.py --harness "$CHELM_HARNESS_ROOT" --provider-harness "$CHELM_HARNESS_ROOT"
 ```
 
 The builder runs all Chelm tests and applicable harness backend conformance before
-creating dist/chelm-host-1.4.1.zip and its .sha256. Releases have one chelm-host/
+creating dist/chelm-host-1.5.0.zip and its .sha256. Releases have one chelm-host/
 folder and an exhaustive RELEASE.json. GitHub Actions performs the same checks
 on Windows, Linux and macOS; a v* tag publishes the validated ZIP and checksum.
 
@@ -198,7 +198,7 @@ Durable memory-backed questions have an additive `task` API and bounded local /
 remote cognitive-worker binding. See [COGNITIVE_TASKS.md](docs/COGNITIVE_TASKS.md)
 and [COGNITIVE_ACCEPTANCE.md](docs/COGNITIVE_ACCEPTANCE.md). Select a release
 approved for cognitive tasks in the [compatibility matrix](docs/HARNESS_COMPATIBILITY.md).
-Routine release CI uses the published 0.13.0 reference.
+The planned reference is Harness 0.16.0; until publication, PR CI validates the pinned candidate and blocks host publication.
 Existing retrieval-only `ask` and observation processing keep their semantics.
 
 ## Memory provider integration (#32)
@@ -207,7 +207,7 @@ Phase A adds opt-in host-owned JSON/Git provider selection, bounded local/remote
 reads and semantic change sets through memory worker contract 3. Existing memory
 is audited and preserved byte-for-byte when selecting it. This integration uses
 approved provider-capable Harness packages, with per-release archive and manifest
-identities for config-2 and config-3 runtimes. Routine CI retains 0.13.0. See
+identities for config-2 and config-3 runtimes. See [Node runtime cutover](docs/NODE_RUNTIME.md) for the pending release and validation-only CI. See
 [provider setup and ownership](docs/MEMORY_PROVIDERS.md) and
 [observed acceptance evidence](docs/MEMORY_PROVIDER_ACCEPTANCE.md). Optional
 SQLite and migration are separate follow-on work; neither is enabled here.

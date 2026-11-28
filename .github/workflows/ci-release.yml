@@ -7,6 +7,8 @@ on:
   pull_request:
     paths: ['harness-compatibility.json', 'provider-compatibility.json', 'compatibility.json', 'VERSION', 'bin/**', 'lib/**', 'schemas/**', 'integration/**', 'tests/**', 'tools/**', '.github/workflows/**', 'package.json', 'package-lock.json', 'prompts/**', 'docs/**']
   workflow_dispatch:
+env:
+  CHELM_VALIDATE_CANDIDATE: ${{ (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && '1' || '' }}
 permissions:
   contents: read
 concurrency:
@@ -54,7 +56,7 @@ jobs:
           name: chelm-release
           path: dist
       - name: Verify published Harness
-        run: python tools/prepare-harness.py --destination ../harness-release
+        run: python tools/prepare-ci-harness.py --destination ../harness-release --archive dist/harness-candidate.zip --identity dist/node-reference.json
       - name: Verify packaged Chelm on Windows
         id: packaged
         shell: powershell
@@ -100,6 +102,8 @@ jobs:
         with:
           name: chelm-release
           path: dist
+      - name: Require production-qualified release bytes
+        run: python tools/assert-publishable.py dist
       - uses: actions/download-artifact@v8.0.2
         with:
           pattern: chelm-evidence-*

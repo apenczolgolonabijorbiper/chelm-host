@@ -3,6 +3,8 @@ on:
   pull_request:
     paths: ['lib/remote-server.mjs', 'tests/mcp-session.mjs', 'tests/conformance/cognitive.test.mjs', 'tools/run-tests.mjs', 'tools/owned-process.*', '.github/workflows/mcp-reset-investigation.yml']
   workflow_dispatch:
+env:
+  CHELM_VALIDATE_CANDIDATE: ${{ (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && '1' || '' }}
 permissions:
   contents: read
 concurrency:
@@ -33,7 +35,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci --ignore-scripts
-      - run: python tools/prepare-harness.py --destination ../harness-release
+      - run: python tools/prepare-ci-harness.py --destination ../harness-release
         id: harness
       - name: Independent cognition and forced response-loss attempts
         run: node tools/run-tests.mjs --file tests/conformance/cognitive.test.mjs --name "Independent authenticated MCP client|MCP response loss after commit" --repeat ${{ env.CHELM_MCP_REPEATS }} --concurrency 1 --attempt-ms 180000 --label standalone

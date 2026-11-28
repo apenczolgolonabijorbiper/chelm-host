@@ -31,6 +31,10 @@ def require_minimum(catalog, value):
         raise ValueError('Harness ' + value + ' is below the qualification minimum ' + minimum)
 
 def plan(catalog,releases,candidate=None):
+    pending=json.loads((ROOT/'compatibility.json').read_text()).get('pending_reference') if (ROOT/'compatibility.json').exists() else None
+    if pending and catalog.get('reference_version')==pending['version'] and not catalog['approved_releases'] and not candidate:
+        require_minimum(catalog,pending['version'])
+        return {'include':[{'version':pending['version'],'approved':False,'required':True}]}
     version=version_core
     floor=version(qualification_minimum(catalog))
     reference=version(catalog['reference_version'])
@@ -43,7 +47,7 @@ def plan(catalog,releases,candidate=None):
     if candidate:
         require_minimum(catalog,candidate)
         selected.add(candidate)
-    return {'include':[{'version':v,'approved':v in catalog['approved_releases']} for v in sorted(selected,key=lambda v:(version(v), '-' not in v, v))]}
+    return {'include':[{'version':v,'approved':v in catalog['approved_releases'],'required':bool(pending and v==catalog['reference_version'])} for v in sorted(selected,key=lambda v:(version(v), '-' not in v, v))]}
 
 if __name__=='__main__':
     releases=[]

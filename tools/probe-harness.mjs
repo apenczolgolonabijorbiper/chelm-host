@@ -37,8 +37,9 @@ if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.m
   const temp=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'chelm-contract-'));
   try {
     const instance=path.join(temp,'instance');
-    execFileSync(process.argv[3]??'python3',[path.join(root,'processor/init-instance.py'),'--root',instance]);
-    const git=process.argv[4]??'git';
+    const {initialize}=await import(pathToFileURL(path.join(root,'processor/init-instance.mjs')).href);
+    await initialize(instance);
+    const git=process.argv[3]??'git';
     for(const args of [['init','--template=','-q'],['add','.'],['-c','core.hooksPath=','-c','commit.gpgsign=false','-c','user.name=qualification','-c','user.email=qualification@local','commit','-qm','initialize']])execFileSync(git,['-C',instance,...args]);
     const {createAdapter}=await import(pathToFileURL(path.join(root,'adapters/reference-git/adapter.mjs')).href);
     const s=await createAdapter({instance,harness:root,git}).status();

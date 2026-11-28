@@ -51,7 +51,7 @@ service to measure operations under that account. A declared context or matching
 account does not by itself prove reference-machine or service invocation provenance.
 The individual benchmark commands below remain available for diagnostics.
 
-On the reference Windows workstation, use the exact supported, verified harness 0.13.0:
+On the reference Windows workstation, use the exact supported, verified harness 0.16.0:
 
 ```powershell
 node tools/benchmark-host.mjs --harness C:/Golem/harness --samples 5 --output benchmark-reference.json

@@ -32,6 +32,8 @@ def build(harness, output=None, provider_harness=None):
     harness = Path(harness).resolve()
     version = (ROOT / 'VERSION').read_text().strip()
     compatibility = json.loads((ROOT / 'compatibility.json').read_text())
+    if compatibility.get('pending_reference') and not compatibility.get('validation_only'):
+        raise ValueError('Publish and qualify the Node Harness reference before building a production host release')
     published = compatibility['published_harness']
     for selected in (harness, provider_harness):
         if digest((selected / 'RELEASE.json').read_bytes()) != published['manifest_sha256']:
@@ -39,6 +41,7 @@ def build(harness, output=None, provider_harness=None):
     output = Path(output or ROOT / 'dist' / f'chelm-host-{version}.zip').resolve()
     payload = entries()
     manifest = {'schema_version': 1, 'version': version,
+                'validation_only': bool(compatibility.get('validation_only')),
                 'contracts': {'app': 1, 'worker': 2, 'read_model': 1,
                               'runtime_config': 2, 'remote_worker': 2, 'cognitive_task': 1, 'memory_worker': 3, 'provider_runtime_config': 3,
                               'runtime_checkpoint': 1, 'durable_session': 1, 'cognizer_routing': 1},
@@ -66,8 +69,7 @@ def build(harness, output=None, provider_harness=None):
             target.write_bytes(data)
         subprocess.run([os.sys.executable, '-B', str(stage / 'tools/test-prepare-harness.py')], check=True, env=env)
         subprocess.run(['node', str(stage / 'integration/install-dependencies.mjs')], check=True, env=env)
-        subprocess.run(['node', str(stage / 'bin/chelm.mjs'), 'verify', '--harness', str(harness),
-                        '--python', env['GOLEM_PYTHON']], check=True, env=env)
+        subprocess.run(['node', str(stage / 'bin/chelm.mjs'), 'verify', '--harness', str(harness)], check=True, env=env)
         subprocess.run(['node', str(stage / 'tools/check-cognitive-evidence.mjs'),
                         str(stage / 'docs/evidence/cognition-2026-11-24'), str(harness)],
                        cwd=stage, check=True, env=env)

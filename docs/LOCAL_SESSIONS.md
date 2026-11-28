@@ -55,7 +55,7 @@ trusted local decision to give the current authenticated OS account ownership
 of restored tasks. An archive never selects an OS account/executable or grants
 worker authority based on a saved executor description. The digest must come
 from a trusted checkpoint receipt or an independently authenticated handoff.
-Use `--python`, `--git` and `--source` only as trusted environment bindings.
+Use `--git` and `--source` only as trusted environment bindings.
 
 The public envelope is [runtime-checkpoint.schema.json](../schemas/runtime-checkpoint.schema.json).
 Entries are base64 bytes in exactly manifest order; each has a decoded size and
