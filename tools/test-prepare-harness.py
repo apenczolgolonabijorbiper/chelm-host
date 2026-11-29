@@ -163,5 +163,26 @@ class QualificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Validation-only'):
             promoter.validate({'validation_only':True},{},{})
 
+    def test_ci_approved_reference_needs_no_candidate_override_and_verifies_bytes(self):
+        helper=self.load('prepare-ci-harness')
+        fixture=PublishedPackageTests('test_extract_exact_bytes_and_refuse_existing_destination')
+        fixture.setUp();self.addCleanup(fixture.doCleanups)
+        before=(fixture.root/'compatibility.json').read_bytes()
+        checksum=(fixture.pinned['archive_sha256']+'  '+fixture.pinned['archive']+'\n').encode()
+        def download(url):
+            return checksum if url.endswith('.sha256') else fixture.archive.read_bytes()
+        with patch.object(helper,'ROOT',fixture.root),patch.object(helper.prepare,'ROOT',fixture.root), \
+             patch.object(helper.prepare,'download',side_effect=download), \
+             patch.dict(__import__('os').environ,{'CHELM_VALIDATE_CANDIDATE':''}):
+            result=helper.main(fixture.root/'out')
+            self.assertTrue(result['production_approved'])
+            self.assertEqual(result['source'],'approved-release')
+            self.assertEqual((fixture.root/'compatibility.json').read_bytes(),before)
+            self.assertFalse((fixture.root/'dist').exists())
+            fixture.archive.write_bytes(fixture.archive.read_bytes()+b'tampered')
+            with self.assertRaisesRegex(ValueError,'archive hash mismatch'):
+                helper.main(fixture.root/'corrupt')
+            self.assertFalse((fixture.root/'corrupt').exists())
+
 if __name__ == '__main__':
     unittest.main()

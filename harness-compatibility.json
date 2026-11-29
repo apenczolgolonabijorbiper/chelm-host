@@ -60,7 +60,21 @@
       ]
     }
   },
-  "approved_releases": {},
+  "approved_releases": {
+    "0.16.0": {
+      "version": "0.16.0",
+      "release_url": "https://github.com/apenczolgolonabijorbiper/golem14-harness/releases/tag/v0.16.0",
+      "archive": "golem-cognitive-harness-0.16.0.zip",
+      "archive_sha256": "842f628306c895513b5c3272c23b3bc718e4d7bc5c842a68f3e0d00922a12c5c",
+      "manifest_sha256": "8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4",
+      "features": [
+        "file_worker",
+        "cognitive_tasks",
+        "memory_provider"
+      ],
+      "evidence": "docs/evidence/harness-0.16.0/0.16.0.json"
+    }
+  },
   "checkpoint_policy": {
     "restore": "exact host code and Harness manifest identity",
     "cross_package_restore": false,

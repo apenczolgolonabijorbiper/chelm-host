@@ -14,11 +14,20 @@ this cutover's supported scope. Future Node releases still require explicit
 feature qualification and exact archive/manifest identity approval, rather than
 an exact version pin in application code.
 
-## Coordinated validation and release
+## Published reference
 
-The source `compatibility.json` has a `pending_reference` bound to the exact
-Harness PR commit. It is not a production approval. Until its official release
-exists, production approvals are empty and ordinary host release builds fail.
+The official Harness 0.16.0 archive is the deterministic build and provider
+reference. Its archive and manifest hashes are pinned in all three compatibility
+files, with retained [independent qualification](evidence/harness-0.16.0/0.16.0.json).
+Normal CI downloads and verifies those published bytes without a candidate
+override. Linux/macOS build checks and Windows package acceptance remain release
+gates; local Linux qualification alone does not establish Windows or IIS results.
+
+## Future coordinated validation and release
+
+A future coordinated cutover can use a `pending_reference` bound to an exact
+Harness PR commit. It is not a production approval. Ordinary host release builds
+fail until the official reference is qualified and promoted.
 
 For PR CI, `prepare-ci-harness.py` clones only that pinned source commit, runs its
 full packaged builder, verifies/extracts the resulting archive, and records its
@@ -34,7 +43,7 @@ The release job rejects candidate-validation archives before publication.
 
 Release order:
 
-1. Merge/release Harness 0.16.0 after its platform checks pass.
+1. Merge/release the new Harness version after its platform checks pass.
 2. Qualify its official archive using the existing isolated qualification tool,
    retain/promote the actual evidence and make its verified identity the reference
    in all three compatibility files. Remove `pending_reference` and any temporary

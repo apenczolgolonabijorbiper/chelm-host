@@ -2,9 +2,10 @@
 
 Chelm-host is where the Golem lives: a local and remote-worker host for
 [Golem XIV Harness](https://github.com/apenczolgolonabijorbiper/golem14-harness).
-**1.5.0 (in preparation)** requires the Node-based Harness 0.16.0+ contracts.
-Official-release qualification is pending; PR CI validates the pinned candidate
-and publication remains blocked. See [Node runtime cutover](docs/NODE_RUNTIME.md).
+**1.5.0** requires the Node-based Harness 0.16.0+ contracts.
+The official Harness 0.16.0 reference is qualified for file workers, cognition
+and memory providers. Platform release gates remain required. See
+[Node runtime cutover](docs/NODE_RUNTIME.md).
 App/read-model contracts remain v1; worker and runtime configuration contracts are v2.
 
 It supplies intake, conversation records, committed memory views, transactional
@@ -207,7 +208,7 @@ Phase A adds opt-in host-owned JSON/Git provider selection, bounded local/remote
 reads and semantic change sets through memory worker contract 3. Existing memory
 is audited and preserved byte-for-byte when selecting it. This integration uses
 approved provider-capable Harness packages, with per-release archive and manifest
-identities for config-2 and config-3 runtimes. See [Node runtime cutover](docs/NODE_RUNTIME.md) for the pending release and validation-only CI. See
+identities for config-2 and config-3 runtimes. See [Node runtime cutover](docs/NODE_RUNTIME.md) for the published reference and coordinated release process. See
 [provider setup and ownership](docs/MEMORY_PROVIDERS.md) and
 [observed acceptance evidence](docs/MEMORY_PROVIDER_ACCEPTANCE.md). Optional
 SQLite and migration are separate follow-on work; neither is enabled here.
