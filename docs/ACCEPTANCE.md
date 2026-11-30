@@ -1,3 +1,20 @@
+# 1.5.0 — official Node Harness reference
+
+Official Harness 0.16.0 passed **93/93 Linux qualification cases**, without skips:
+44 file-worker/routing/adapter/upgrade, 15 cognition/routing and 34 provider/routing
+checks. The retained [report and logs](evidence/harness-0.16.0/README.md) identify
+the exact official archive and manifest. Promotion independently verified those
+published bytes again before adding production approval.
+
+All three compatibility files now identify that approved 0.16.0 reference.
+Removing the stale `pending_reference` repairs the master build's preparation
+failure in run 46193962437; candidate-validation archives remain unpublishable.
+The downloader/publication regression suite passed 15 tests, including an
+approved-reference CI run without a candidate override and tampered-byte refusal.
+Windows, macOS and IIS acceptance remain separate CI gates.
+
+---
+
 # 1.4.1 candidate — Harness 0.15.0 approval
 
 Official Harness 0.15.0 passed **92 qualification cases** against host 1.4.0,

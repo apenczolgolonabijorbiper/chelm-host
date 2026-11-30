@@ -1,12 +1,15 @@
 # Node runtime cutover (Chelm 1.5.0)
 
-Harness 0.16.0 is the new minimum and planned deterministic reference.
-Production approvals remain empty until its official archive is published and qualified.
+Harness 0.16.0 is the minimum and qualified deterministic build/provider reference.
+Its official archive passed independent Linux file-worker, cognition and provider
+qualification. Exact identities and retained logs are recorded in the
+[qualification report](evidence/harness-0.16.0/0.16.0.json) and production catalog.
 The earlier qualification records below describe Chelm 1.4.x only; older Harness
 versions are no longer run or supported by this host. Future Node releases retain
 the normal exact-byte, feature-based qualification and approval process.
 
-See [Node runtime cutover](NODE_RUNTIME.md) for candidate CI and release ordering.
+See [Node runtime cutover](NODE_RUNTIME.md) for the published reference,
+candidate CI and release ordering. Platform package gates remain required.
 
 ## Historical qualification (Chelm 1.4.x)
 
