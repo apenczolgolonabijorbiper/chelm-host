@@ -13,12 +13,30 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 class PublishedPackageTests(unittest.TestCase):
+    def test_expired_release_redirect_retries_once_with_fresh_unsigned_url(self):
+        url='https://github.com/apenczolgolonabijorbiper/golem14-harness/releases/download/v0.16.0/release.zip'
+        with patch.object(module.urllib.request, 'urlopen') as fetch:
+            response=unittest.mock.MagicMock()
+            response.read.return_value=b'archive'
+            fetch.side_effect=[module.urllib.error.HTTPError(url,618,'jwt:expired',{},None),response]
+            self.assertEqual(module.download(url),b'archive')
+            self.assertEqual(fetch.call_count,2)
+            retried=fetch.call_args.args[0]
+            self.assertTrue(retried.full_url.startswith(url+'?chelm_download_retry='))
+            self.assertIsNone(retried.get_header('Authorization'))
+        with patch.object(module.urllib.request,'urlopen',side_effect=module.urllib.error.HTTPError(url,618,'jwt:expired',{},None)) as fetch:
+            with self.assertRaises(module.urllib.error.HTTPError):module.download(url)
+            self.assertEqual(fetch.call_count,2)
+        with patch.object(module.urllib.request,'urlopen',side_effect=module.urllib.error.HTTPError(url,403,'denied',{},None)) as fetch:
+            with self.assertRaises(module.urllib.error.HTTPError):module.download(url)
+            self.assertEqual(fetch.call_count,1)
+
     def test_metadata_auth_is_scoped_and_redirects_cannot_forward_credentials(self):
         with patch.dict('os.environ', {'GH_TOKEN':'synthetic-fixture-token'}, clear=True), \
              patch.object(module.urllib.request, 'build_opener') as opener, \
              patch.object(module.urllib.request, 'urlopen') as plain:
-            opener.return_value.open.return_value.__enter__.return_value.read.return_value=b'[]'
-            plain.return_value.__enter__.return_value.read.return_value=b'archive'
+            opener.return_value.open.return_value.read.return_value=b'[]'
+            plain.return_value.read.return_value=b'archive'
             module.download('https://api.github.com/repos/apenczolgolonabijorbiper/golem14-harness/releases?per_page=100&page=1')
             request=opener.return_value.open.call_args.args[0]
             self.assertEqual(request.get_header('Authorization'),'Bearer synthetic-fixture-token')

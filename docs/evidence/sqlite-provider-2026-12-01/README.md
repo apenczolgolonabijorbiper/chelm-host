@@ -24,8 +24,11 @@ the fix and has no failures or skips. This is separate from SQL crash recovery.
 The separate Harness compatibility planner initially failed on an unauthenticated
 GitHub metadata API rate limit. CI now supplies its existing read token only to
 the exact Harness release-listing endpoint; authenticated metadata redirects are
-refused, and asset downloads/other hosts receive no token. All 16 downloader and
-qualification-planner tests passed locally after this CI repair.
+refused, and asset downloads/other hosts receive no token. An observed expired
+signed release redirect (HTTP 618) retries once using a fresh unsigned GitHub
+asset URL; mandatory pinned package hashes remain unchanged. Other HTTP errors
+are propagated. All 17 downloader/planner tests passed locally after these CI
+repairs, including scoped authentication and bounded expired-redirect recovery.
 
 The recorded large exact lookup uses `record_lookup` and measured approximately
 0.084 ms in this run. Context returned 2,803 bytes. Initial audit was about 1.76 s,
