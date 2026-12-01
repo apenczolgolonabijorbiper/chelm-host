@@ -55,7 +55,7 @@
   "attempts": [
     {
       "attempt": 1,
-      "elapsed_ms": 2219,
+      "elapsed_ms": 2342,
       "exit": 0,
       "signal": null,
       "error": null,
@@ -71,12 +71,12 @@
       "commands": [
         {
           "phase": "sqlite suite attempt 1",
-          "pid": 14,
-          "supervisor_pid": 13,
+          "pid": 15,
+          "supervisor_pid": 14,
           "reason": "exit",
-          "started_ms": 1796112080738.1108,
-          "ended_ms": 1796112082918.5603,
-          "elapsed_ms": 2180,
+          "started_ms": 1796112470441.092,
+          "ended_ms": 1796112472715.525,
+          "elapsed_ms": 2274,
           "limit_ms": 600000,
           "exit": 0
         }

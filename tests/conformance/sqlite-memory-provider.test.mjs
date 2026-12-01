@@ -97,11 +97,12 @@ sqliteTest('database scope, storage version and invalid initial data fail closed
   await assert.rejects(createSqliteMemoryProvider({...f.options,checkBindings:undefined}),/binding fence/);
   const bad=corpus();bad.rows.claims[0].sources[0].quote='Fabricated';
   const dir=path.dirname(f.database),host=await createSqliteMemoryProvider({...f.options,database:path.join(dir,'invalid.sqlite')});
-  t.after(()=>host.close());
-  await assert.rejects(host.initialize(bad),/Invalid initial/);
-  await assert.rejects(host.provider.open(),/not initialized/);
-  await host.initialize(corpus());assert.equal((await host.provider.counts({snapshot:(await host.provider.open()).snapshot_id})).claims,1);
-  await assert.rejects(host.initialize(corpus()),/already initialized/);
+  try{
+    await assert.rejects(host.initialize(bad),/Invalid initial/);
+    await assert.rejects(host.provider.open(),/not initialized/);
+    await host.initialize(corpus());assert.equal((await host.provider.counts({snapshot:(await host.provider.open()).snapshot_id})).claims,1);
+    await assert.rejects(host.initialize(corpus()),/already initialized/);
+  }finally{host.close();} // Close before fixture directory removal on Windows.
 });
 
 sqliteTest('leases are durable and conflicting reservations cannot steal ownership',async t=>{

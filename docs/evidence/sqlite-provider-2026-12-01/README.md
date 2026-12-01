@@ -10,7 +10,7 @@ separate under #36. No consumer runtime was changed. No LLM was used.
 | Host SQLite tests | 9 additional cases passed, including real process exits before/after commit, separate connections, old receipts/snapshots, source/policy fencing, chunk corruption and index rebuild |
 | Combined SQLite run | 29 passed, 0 failed, 0 skipped; `conformance-linux.txt` and `conformance-linux.json` |
 | Existing host suite plus initial SQLite tests | 213 passed, 0 failed, 7 explicitly staged-package checks skipped; `host-tests-linux.txt` |
-| Staged release checks | Pending build observation below; configured CI is not evidence |
+| Staged release checks | 220 host tests passed, 0 failures/skips; all 11 Harness backend cases passed; `staged-package-linux.json` and `staged-host-tests-linux.txt` |
 | Capacity | `capacity-linux.json`: 20-source/10-entity/40-claim and 1,000-source/1,000-entity/4,000-claim fixtures, each with one pending source completing atomically |
 | Package/runtime | Published Harness 0.16.0, manifest SHA-256 `8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4`; Linux, Node 24.22.3, bundled SQLite 3.54.1 |
 | Windows/macOS | Dedicated Node 24 workflow added; observations pending GitHub Actions |

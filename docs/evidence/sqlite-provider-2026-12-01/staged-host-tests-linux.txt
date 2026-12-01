@@ -1,0 +1,1330 @@
+TAP version 13
+# Subtest: Complete checkpoint preserves history, queued tasks, exact results, receipts and historical citations at a moved root
+ok 1 - Complete checkpoint preserves history, queued tasks, exact results, receipts and historical citations at a moved root
+  ---
+  duration_ms: 8781.435611
+  type: 'test'
+  ...
+# Subtest: Checkpoint CLI restore refuses implicit owner binding; includes no Git remotes, credentials, hooks, locks, packages or auth canaries
+ok 2 - Checkpoint CLI restore refuses implicit owner binding; includes no Git remotes, credentials, hooks, locks, packages or auth canaries
+  ---
+  duration_ms: 2450.325791
+  type: 'test'
+  ...
+# Subtest: Checkpoint refuses active/expired work, unresolved publication, changed protocol/drafts and external roots
+ok 3 - Checkpoint refuses active/expired work, unresolved publication, changed protocol/drafts and external roots
+  ---
+  duration_ms: 2513.70723
+  type: 'test'
+  ...
+# Subtest: Checkpoint validates all archive paths, required inventory, bytes, versions and budgets before activation
+ok 4 - Checkpoint validates all archive paths, required inventory, bytes, versions and budgets before activation
+  ---
+  duration_ms: 888.8697
+  type: 'test'
+  ...
+# Subtest: Unsupported historical secret paths and links are refused rather than exported or followed
+ok 5 - Unsupported historical secret paths and links are refused rather than exported or followed
+  ---
+  duration_ms: 783.380109
+  type: 'test'
+  ...
+# Subtest: Config-3 checkpoint keeps provider snapshot receipts and passes public audit after restore
+ok 6 - Config-3 checkpoint keeps provider snapshot receipts and passes public audit after restore
+  ---
+  duration_ms: 6115.739399
+  type: 'test'
+  ...
+# Subtest: Archive and compressed Git budgets refuse before import; hardlinks and edited owners cannot gain access
+ok 7 - Archive and compressed Git budgets refuse before import; hardlinks and edited owners cannot gain access
+  ---
+  duration_ms: 1445.13715
+  type: 'test'
+  ...
+# Subtest: VF-3: explicit store subjects, generic-name preflight and consumer jobs wrapper
+ok 8 - VF-3: explicit store subjects, generic-name preflight and consumer jobs wrapper
+  ---
+  duration_ms: 3007.62939
+  type: 'test'
+  ...
+# Subtest: VF-4: mirrored profiles retain exact bytes; status and enforced next detect source drift
+ok 9 - VF-4: mirrored profiles retain exact bytes; status and enforced next detect source drift
+  ---
+  duration_ms: 5637.346295
+  type: 'test'
+  ...
+# Subtest: VF-4: invalid or reserved profile mirrors do not change installed bytes or HEAD
+ok 10 - VF-4: invalid or reserved profile mirrors do not change installed bytes or HEAD
+  ---
+  duration_ms: 1265.977392
+  type: 'test'
+  ...
+# Subtest: VF-6: bounded Windows sharing retries preserve atomic replacement and propagate other failures
+ok 11 - VF-6: bounded Windows sharing retries preserve atomic replacement and propagate other failures
+  ---
+  duration_ms: 1.250746
+  type: 'test'
+  ...
+# Subtest: VF-2: rebased adapter batches index metadata and exposes safe 0.9.x timings
+ok 12 - VF-2: rebased adapter batches index metadata and exposes safe 0.9.x timings
+  ---
+  duration_ms: 1923.075231
+  type: 'test'
+  ...
+# Subtest: APP-10..16/PAR-1..4: intake, exact headers, dedupe, receipt conflict and atomic refusal
+ok 13 - APP-10..16/PAR-1..4: intake, exact headers, dedupe, receipt conflict and atomic refusal
+  ---
+  duration_ms: 2696.232588
+  type: 'test'
+  ...
+# Subtest: APP-20..24/PAR-5..8: conversation limits, pending/retrieval and open-question answers
+ok 14 - APP-20..24/PAR-5..8: conversation limits, pending/retrieval and open-question answers
+  ---
+  duration_ms: 2688.523416
+  type: 'test'
+  ...
+# Subtest: APP-30..41: read views, inspection, lookup, counts, source-only transfer
+ok 15 - APP-30..41: read views, inspection, lookup, counts, source-only transfer
+  ---
+  duration_ms: 8084.581608
+  type: 'test'
+  ...
+# Subtest: APP-50..52/PAR-18: explicit request transitions, duplicate and kind bounds
+ok 16 - APP-50..52/PAR-18: explicit request transitions, duplicate and kind bounds
+  ---
+  duration_ms: 3049.402105
+  type: 'test'
+  ...
+# Subtest: RT-10..12/PAR-19..23: canonical layout, busy reset, safe archive and incompatible adoption
+ok 17 - RT-10..12/PAR-19..23: canonical layout, busy reset, safe archive and incompatible adoption
+  ---
+  duration_ms: 4829.400852
+  type: 'test'
+  ...
+# Subtest: APP-20/21/22: retrieved claims and committed answers are distinct from queued messages
+ok 18 - APP-20/21/22: retrieved claims and committed answers are distinct from queued messages
+  ---
+  duration_ms: 3645.979226
+  type: 'test'
+  ...
+# Subtest: APP-10/34: opaque subject IDs cannot collide with JavaScript object prototypes
+ok 19 - APP-10/34: opaque subject IDs cannot collide with JavaScript object prototypes
+  ---
+  duration_ms: 2161.712517
+  type: 'test'
+  ...
+# Subtest: VI-016 explicit chunks enforce bounds and preflight the entire submission
+ok 20 - VI-016 explicit chunks enforce bounds and preflight the entire submission
+  ---
+  duration_ms: 2242.198918
+  type: 'test'
+  ...
+# Subtest: VI-016 internal conversation intake preserves the entire accepted message
+ok 21 - VI-016 internal conversation intake preserves the entire accepted message
+  ---
+  duration_ms: 1672.143282
+  type: 'test'
+  ...
+# Subtest: Cognition tool schemas and dependency-free stdio declarations agree
+ok 22 - Cognition tool schemas and dependency-free stdio declarations agree
+  ---
+  duration_ms: 10.369497
+  type: 'test'
+  ...
+# Subtest: Approved Harness creates cognition tasks through the production CLI
+ok 23 - Approved Harness creates cognition tasks through the production CLI
+  ---
+  duration_ms: 1438.157494
+  type: 'test'
+  ...
+# Subtest: Empty inbox lifecycle, exact/conflicting retries, atomic ownership, principal scoping and cancellation
+ok 24 - Empty inbox lifecycle, exact/conflicting retries, atomic ownership, principal scoping and cancellation
+  ---
+  duration_ms: 1437.647135
+  type: 'test'
+  ...
+# Subtest: Multi-source result, evidence scoping, exact bytes and response-loss recovery preserve canonical memory
+ok 25 - Multi-source result, evidence scoping, exact bytes and response-loss recovery preserve canonical memory
+  ---
+  duration_ms: 6188.824796
+  type: 'test'
+  ...
+# Subtest: Bounded reads deduplicate retries, reject forged citations and arbitrary canonical output slots
+ok 26 - Bounded reads deduplicate retries, reject forged citations and arbitrary canonical output slots
+  ---
+  duration_ms: 4878.49692
+  type: 'test'
+  ...
+# Subtest: Expired work resumes with a fresh owned attempt and total attempt/deadline budgets remain finite
+ok 27 - Expired work resumes with a fresh owned attempt and total attempt/deadline budgets remain finite
+  ---
+  duration_ms: 1100.642517
+  type: 'test'
+  ...
+# Subtest: Concurrent memory commits retain honest stale bindings, strict freshness and guidance policy refusal
+ok 28 - Concurrent memory commits retain honest stale bindings, strict freshness and guidance policy refusal
+  ---
+  duration_ms: 4181.758491
+  type: 'test'
+  ...
+# Subtest: Reviewed learning commits once; rejection preserves memory and bounded follow-up retains result history
+ok 29 - Reviewed learning commits once; rejection preserves memory and bounded follow-up retains result history
+  ---
+  duration_ms: 2700.178392
+  type: 'test'
+  ...
+# Subtest: Independent authenticated MCP client completes and reconnects to the same snapshot/result contract
+ok 30 - Independent authenticated MCP client completes and reconnects to the same snapshot/result contract
+  ---
+  duration_ms: 4905.743144
+  type: 'test'
+  ...
+# Subtest: MCP response loss after commit is labelled and reconciles one durable result after reconnect
+ok 31 - MCP response loss after commit is labelled and reconciles one durable result after reconnect
+  ---
+  duration_ms: 1850.644827
+  type: 'test'
+  ...
+# Subtest: Read-only/rejected/stale learning and policy drift cannot publish invalid canonical changes
+ok 32 - Read-only/rejected/stale learning and policy drift cannot publish invalid canonical changes
+  ---
+  duration_ms: 6329.273147
+  type: 'test'
+  ...
+# Subtest: Exhausted cognition budgets return stable errors while leaving memory untouched
+ok 33 - Exhausted cognition budgets return stable errors while leaving memory untouched
+  ---
+  duration_ms: 1365.528639
+  type: 'test'
+  ...
+# Subtest: local MCP: nine successful scenarios cover all seven current tools and a real publication
+ok 34 - local MCP: nine successful scenarios cover all seven current tools and a real publication
+  ---
+  duration_ms: 2866.734566
+  type: 'test'
+  ...
+# Subtest: provider selection preserves existing knowledge and rejects unsupported selections
+ok 35 - provider selection preserves existing knowledge and rejects unsupported selections
+  ---
+  duration_ms: 5716.336292
+  type: 'test'
+  ...
+# Subtest: local CLI semantic cycle isolates drafts, refuses graph workers and retains portable export
+ok 36 - local CLI semantic cycle isolates drafts, refuses graph workers and retains portable export
+  ---
+  duration_ms: 10790.632871
+  type: 'test'
+  ...
+# Subtest: remote semantic cycle enforces owner, attempt, exact evidence, bad quote and response-loss recovery
+ok 37 - remote semantic cycle enforces owner, attempt, exact evidence, bad quote and response-loss recovery
+  ---
+  duration_ms: 6332.100253
+  type: 'test'
+  ...
+# Subtest: publication rechecks source/policy and stale snapshots; renew supports semantic rebase
+ok 38 - publication rechecks source/policy and stale snapshots; renew supports semantic rebase
+  ---
+  duration_ms: 5510.799059
+  type: 'test'
+  ...
+# Subtest: local MCP advertises and completes a semantic cycle through shared schemas
+ok 39 - local MCP advertises and completes a semantic cycle through shared schemas
+  ---
+  duration_ms: 3801.205449
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: record reads, missing IDs, evidence paging, exact and scoped lookup
+ok 40 - Chelm JSON/Git provider: record reads, missing IDs, evidence paging, exact and scoped lookup
+  ---
+  duration_ms: 2013.309173
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: cursors bind snapshot, selector and collection; deterministic pages
+ok 41 - Chelm JSON/Git provider: cursors bind snapshot, selector and collection; deterministic pages
+  ---
+  duration_ms: 1994.030088
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: identical prepared retries, conflicting keys and cross-snapshot cursors
+ok 42 - Chelm JSON/Git provider: identical prepared retries, conflicting keys and cross-snapshot cursors
+  ---
+  duration_ms: 2290.854861
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: complete isolated cycle, history, artifacts, receipt recovery and idempotency
+ok 43 - Chelm JSON/Git provider: complete isolated cycle, history, artifacts, receipt recovery and idempotency
+  ---
+  duration_ms: 2321.385168
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: refuses source changed without partial completion
+ok 44 - Chelm JSON/Git provider: refuses source changed without partial completion
+  ---
+  duration_ms: 2284.673058
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: refuses policy changed without partial completion
+ok 45 - Chelm JSON/Git provider: refuses policy changed without partial completion
+  ---
+  duration_ms: 2115.682049
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: refuses lease expiry without partial completion
+ok 46 - Chelm JSON/Git provider: refuses lease expiry without partial completion
+  ---
+  duration_ms: 2179.920851
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: refuses base changed without partial completion
+ok 47 - Chelm JSON/Git provider: refuses base changed without partial completion
+  ---
+  duration_ms: 2197.018009
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: refuses interruption before publish without partial completion
+ok 48 - Chelm JSON/Git provider: refuses interruption before publish without partial completion
+  ---
+  duration_ms: 2205.524834
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: response loss recovers durable receipt and does not process twice
+ok 49 - Chelm JSON/Git provider: response loss recovers durable receipt and does not process twice
+  ---
+  duration_ms: 2290.43214
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: candidate mutation and forged writes cannot publish
+ok 50 - Chelm JSON/Git provider: candidate mutation and forged writes cannot publish
+  ---
+  duration_ms: 2117.621494
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: semantic validator rejects exact quotes
+ok 51 - Chelm JSON/Git provider: semantic validator rejects exact quotes
+  ---
+  duration_ms: 2032.801419
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: semantic validator rejects attribution
+ok 52 - Chelm JSON/Git provider: semantic validator rejects attribution
+  ---
+  duration_ms: 2062.611284
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: semantic validator rejects dependency cycle
+ok 53 - Chelm JSON/Git provider: semantic validator rejects dependency cycle
+  ---
+  duration_ms: 1974.69675
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: semantic validator rejects missing replacement
+ok 54 - Chelm JSON/Git provider: semantic validator rejects missing replacement
+  ---
+  duration_ms: 2065.495908
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: semantic validator rejects question closure
+ok 55 - Chelm JSON/Git provider: semantic validator rejects question closure
+  ---
+  duration_ms: 1943.247143
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: semantic validator rejects hypothesis evidence
+ok 56 - Chelm JSON/Git provider: semantic validator rejects hypothesis evidence
+  ---
+  duration_ms: 2131.315167
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: semantic validator rejects verification pointer
+ok 57 - Chelm JSON/Git provider: semantic validator rejects verification pointer
+  ---
+  duration_ms: 2113.225787
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: semantic rebase and abort retain the committed snapshot
+ok 58 - Chelm JSON/Git provider: semantic rebase and abort retain the committed snapshot
+  ---
+  duration_ms: 2169.344574
+  type: 'test'
+  ...
+# Subtest: Chelm JSON/Git provider: logical transfer preserves two snapshots, byte identities and receipts
+ok 59 - Chelm JSON/Git provider: logical transfer preserves two snapshots, byte identities and receipts
+  ---
+  duration_ms: 2461.279724
+  type: 'test'
+  ...
+# Subtest: HTTP MCP uses shared memory schemas, authenticated scope and byte-paged protocols
+ok 60 - HTTP MCP uses shared memory schemas, authenticated scope and byte-paged protocols
+  ---
+  duration_ms: 5383.320575
+  type: 'test'
+  ...
+# Subtest: cognition reads retained provider snapshots without a graph workspace
+ok 61 - cognition reads retained provider snapshots without a graph workspace
+  ---
+  duration_ms: 4848.788921
+  type: 'test'
+  ...
+# Subtest: memory SudoLang tool names exist in both published transports
+ok 62 - memory SudoLang tool names exist in both published transports
+  ---
+  duration_ms: 1.504418
+  type: 'test'
+  ...
+# Subtest: interrupted claim recovers the same assignment and admin cancellation releases its lease
+ok 63 - interrupted claim recovers the same assignment and admin cancellation releases its lease
+  ---
+  duration_ms: 4004.064838
+  type: 'test'
+  ...
+# Subtest: retained Work inference response is immutable and separately reviewed
+ok 64 - retained Work inference response is immutable and separately reviewed
+  ---
+  duration_ms: 0.519643
+  type: 'test'
+  ...
+# Subtest: all platforms use the identical published provider manifest
+ok 65 - all platforms use the identical published provider manifest
+  ---
+  duration_ms: 16.044375
+  type: 'test'
+  ...
+# Subtest: PKG/INS-1..6: release integrity, installer idempotence and conflict preflight
+ok 66 - PKG/INS-1..6: release integrity, installer idempotence and conflict preflight
+  ---
+  duration_ms: 1875.612411
+  type: 'test'
+  ...
+# Subtest: Schemas: runtime and all published read views satisfy the distributed schemas
+ok 67 - Schemas: runtime and all published read views satisfy the distributed schemas
+  ---
+  duration_ms: 2226.003461
+  type: 'test'
+  ...
+# Subtest: VF-5: deferred integration leaves agent files untouched and resolves a repository-relative runtime
+ok 68 - VF-5: deferred integration leaves agent files untouched and resolves a repository-relative runtime
+  ---
+  duration_ms: 1683.597147
+  type: 'test'
+  ...
+# Subtest: VF-7: packaged service probe completes a synthetic lease under the executing identity
+ok 69 - VF-7: packaged service probe completes a synthetic lease under the executing identity
+  ---
+  duration_ms: 8679.486375
+  type: 'test'
+  ...
+# Subtest: installer upgrade replaces old package and refuses managed AGENTS/MCP conflicts before mutation
+ok 70 - installer upgrade replaces old package and refuses managed AGENTS/MCP conflicts before mutation
+  ---
+  duration_ms: 2196.267448
+  type: 'test'
+  ...
+# Subtest: two independent HTTP clients through proxy survive service kill/restart and lost receipts
+ok 71 - two independent HTTP clients through proxy survive service kill/restart and lost receipts
+  ---
+  duration_ms: 9921.657559
+  type: 'test'
+  ...
+# Subtest: publication survives process termination beforeCAS, reconciles once and preserves drafts
+ok 72 - publication survives process termination beforeCAS, reconciles once and preserves drafts
+  ---
+  duration_ms: 2232.991305
+  type: 'test'
+  ...
+# Subtest: publication survives process termination afterCAS, reconciles once and preserves drafts
+ok 73 - publication survives process termination afterCAS, reconciles once and preserves drafts
+  ---
+  duration_ms: 2128.090172
+  type: 'test'
+  ...
+# Subtest: full candidate submit killed beforeCAS recovers through public status/submit exactly once
+ok 74 - full candidate submit killed beforeCAS recovers through public status/submit exactly once
+  ---
+  duration_ms: 4202.174528
+  type: 'test'
+  ...
+# Subtest: full candidate submit killed afterCAS recovers through public status/submit exactly once
+ok 75 - full candidate submit killed afterCAS recovers through public status/submit exactly once
+  ---
+  duration_ms: 3452.849554
+  type: 'test'
+  ...
+# Subtest: NFR-8: post-CAS interruption recovers once and preserves unrelated drafts
+ok 76 - NFR-8: post-CAS interruption recovers once and preserves unrelated drafts
+  ---
+  duration_ms: 2352.835166
+  type: 'test'
+  ...
+# Subtest: HAR-4: compare-and-swap refuses concurrent HEAD movement and keeps the lease
+ok 77 - HAR-4: compare-and-swap refuses concurrent HEAD movement and keeps the lease
+  ---
+  duration_ms: 1681.972188
+  type: 'test'
+  ...
+# Subtest: RT-11/TST-7: in-place adoption preserves Git HEAD and imports missing-key/orphaned stores
+ok 78 - RT-11/TST-7: in-place adoption preserves Git HEAD and imports missing-key/orphaned stores
+  ---
+  duration_ms: 3287.970677
+  type: 'test'
+  ...
+# Subtest: release pair pins the published harness identity and exercises its new command surface
+ok 79 - release pair pins the published harness identity and exercises its new command surface
+  ---
+  duration_ms: 1188.027078
+  type: 'test'
+  ...
+# Subtest: the coordinated host refuses unsupported versions and changed manifest identity
+ok 80 - the coordinated host refuses unsupported versions and changed manifest identity
+  ---
+  duration_ms: 52.224466
+  type: 'test'
+  ...
+# Subtest: remote upload boundaries: Unicode byte offsets, truncation, concurrent retries and quota refusal
+ok 81 - remote upload boundaries: Unicode byte offsets, truncation, concurrent retries and quota refusal
+  ---
+  duration_ms: 2231.6254
+  type: 'test'
+  ...
+# Subtest: integration attempts recheck changed policy and another publication before committing
+ok 82 - integration attempts recheck changed policy and another publication before committing
+  ---
+  duration_ms: 9326.35863
+  type: 'test'
+  ...
+# Subtest: committed raw tree bound counts duplicate blobs and refuses before loading oversized memory
+ok 83 - committed raw tree bound counts duplicate blobs and refuses before loading oversized memory
+  ---
+  duration_ms: 1153.084979
+  type: 'test'
+  ...
+# Subtest: HTTP token revocation, runtime denial and executor spoofing preserve authenticated ownership and redact logs
+ok 84 - HTTP token revocation, runtime denial and executor spoofing preserve authenticated ownership and redact logs
+  ---
+  duration_ms: 2016.943608
+  type: 'test'
+  ...
+# Subtest: remote contract: immutable artifacts, idempotent assignment/publication, ownership, retry and local coordination
+ok 85 - remote contract: immutable artifacts, idempotent assignment/publication, ownership, retry and local coordination
+  ---
+  duration_ms: 3964.313528
+  type: 'test'
+  ...
+# Subtest: remote contract: validation repair, expiry, policy drift and chunk refusal
+ok 86 - remote contract: validation repair, expiry, policy drift and chunk refusal
+  ---
+  duration_ms: 2637.127662
+  type: 'test'
+  ...
+# Subtest: remote concurrent batches: moved-head merge and remote integration review
+ok 87 - remote concurrent batches: moved-head merge and remote integration review
+  ---
+  duration_ms: 6423.085174
+  type: 'test'
+  ...
+# Subtest: MCP Streamable HTTP: official client, auth, runtime scope and remote cycle
+ok 88 - MCP Streamable HTTP: official client, auth, runtime scope and remote cycle
+  ---
+  duration_ms: 3233.869647
+  type: 'test'
+  ...
+# Subtest: cutover preflight: retain memory, archive legacy metadata, explicit cancellation
+ok 89 - cutover preflight: retain memory, archive legacy metadata, explicit cancellation
+  ---
+  duration_ms: 850.384534
+  type: 'test'
+  ...
+# Subtest: owner publication recovery: durable receipt after CAS, preserve unrelated drafts
+ok 90 - owner publication recovery: durable receipt after CAS, preserve unrelated drafts
+  ---
+  duration_ms: 2173.315023
+  type: 'test'
+  ...
+# Subtest: remote context artifact manifest pages; forbidden slots and changed sources refuse
+ok 91 - remote context artifact manifest pages; forbidden slots and changed sources refuse
+  ---
+  duration_ms: 2220.865057
+  type: 'test'
+  ...
+# Subtest: OAuth JWT worker authorization verifies signature, issuer, audience, scope and expiry
+ok 92 - OAuth JWT worker authorization verifies signature, issuer, audience, scope and expiry
+  ---
+  duration_ms: 92.813483
+  type: 'test'
+  ...
+# Subtest: remote SudoLang prompts name only shipped tools and runner passes one-cycle prompt
+ok 93 - remote SudoLang prompts name only shipped tools and runner passes one-cycle prompt
+  ---
+  duration_ms: 957.971107
+  type: 'test'
+  ...
+# Subtest: stdio bridge exposes remote tools through a separate Node process
+ok 94 - stdio bridge exposes remote tools through a separate Node process
+  ---
+  duration_ms: 1010.951744
+  type: 'test'
+  ...
+# Subtest: remote moved-head record conflict refuses publication and records an owner-visible diagnostic
+ok 95 - remote moved-head record conflict refuses publication and records an owner-visible diagnostic
+  ---
+  duration_ms: 6845.839593
+  type: 'test'
+  ...
+# Subtest: remote assignment preserves CRLF reviewed guidance despite committed Git attributes
+ok 96 - remote assignment preserves CRLF reviewed guidance despite committed Git attributes
+  ---
+  duration_ms: 2728.85218
+  type: 'test'
+  ...
+# Subtest: 0.10 guidance rejects invalid declarative vocabulary before remote assignment
+ok 97 - 0.10 guidance rejects invalid declarative vocabulary before remote assignment
+  ---
+  duration_ms: 2343.809009
+  type: 'test'
+  ...
+# Subtest: TST-1: every declared requirement has an evidence path and an explicit scope classification
+ok 98 - TST-1: every declared requirement has an evidence path and an explicit scope classification
+  ---
+  duration_ms: 6.181258
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: record reads, missing IDs, evidence paging, exact and scoped lookup
+ok 99 - Chelm SQLite provider: record reads, missing IDs, evidence paging, exact and scoped lookup
+  ---
+  duration_ms: 268.366237
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: cursors bind snapshot, selector and collection; deterministic pages
+ok 100 - Chelm SQLite provider: cursors bind snapshot, selector and collection; deterministic pages
+  ---
+  duration_ms: 31.423044
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: identical prepared retries, conflicting keys and cross-snapshot cursors
+ok 101 - Chelm SQLite provider: identical prepared retries, conflicting keys and cross-snapshot cursors
+  ---
+  duration_ms: 59.788049
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: complete isolated cycle, history, artifacts, receipt recovery and idempotency
+ok 102 - Chelm SQLite provider: complete isolated cycle, history, artifacts, receipt recovery and idempotency
+  ---
+  duration_ms: 70.268243
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: refuses source changed without partial completion
+ok 103 - Chelm SQLite provider: refuses source changed without partial completion
+  ---
+  duration_ms: 52.061876
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: refuses policy changed without partial completion
+ok 104 - Chelm SQLite provider: refuses policy changed without partial completion
+  ---
+  duration_ms: 50.138112
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: refuses lease expiry without partial completion
+ok 105 - Chelm SQLite provider: refuses lease expiry without partial completion
+  ---
+  duration_ms: 42.956285
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: refuses base changed without partial completion
+ok 106 - Chelm SQLite provider: refuses base changed without partial completion
+  ---
+  duration_ms: 38.99916
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: refuses interruption before publish without partial completion
+ok 107 - Chelm SQLite provider: refuses interruption before publish without partial completion
+  ---
+  duration_ms: 45.125775
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: response loss recovers durable receipt and does not process twice
+ok 108 - Chelm SQLite provider: response loss recovers durable receipt and does not process twice
+  ---
+  duration_ms: 64.487863
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: candidate mutation and forged writes cannot publish
+ok 109 - Chelm SQLite provider: candidate mutation and forged writes cannot publish
+  ---
+  duration_ms: 53.027648
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects exact quotes
+ok 110 - Chelm SQLite provider: semantic validator rejects exact quotes
+  ---
+  duration_ms: 29.75922
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects attribution
+ok 111 - Chelm SQLite provider: semantic validator rejects attribution
+  ---
+  duration_ms: 29.978431
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects dependency cycle
+ok 112 - Chelm SQLite provider: semantic validator rejects dependency cycle
+  ---
+  duration_ms: 27.898446
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects missing replacement
+ok 113 - Chelm SQLite provider: semantic validator rejects missing replacement
+  ---
+  duration_ms: 24.527665
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects question closure
+ok 114 - Chelm SQLite provider: semantic validator rejects question closure
+  ---
+  duration_ms: 27.931747
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects hypothesis evidence
+ok 115 - Chelm SQLite provider: semantic validator rejects hypothesis evidence
+  ---
+  duration_ms: 25.6655
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects verification pointer
+ok 116 - Chelm SQLite provider: semantic validator rejects verification pointer
+  ---
+  duration_ms: 22.877091
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic rebase and abort retain the committed snapshot
+ok 117 - Chelm SQLite provider: semantic rebase and abort retain the committed snapshot
+  ---
+  duration_ms: 32.701692
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: logical transfer preserves two snapshots, byte identities and receipts
+ok 118 - Chelm SQLite provider: logical transfer preserves two snapshots, byte identities and receipts
+  ---
+  duration_ms: 64.299569
+  type: 'test'
+  ...
+# Subtest: SQLite: two connections see atomic cycles and retain snapshot citations and old receipts
+ok 119 - SQLite: two connections see atomic cycles and retain snapshot citations and old receipts
+  ---
+  duration_ms: 51.38421
+  type: 'test'
+  ...
+# Subtest: SQLite: indexed selectors preserve exact physical matching and logical retrieval
+ok 120 - SQLite: indexed selectors preserve exact physical matching and logical retrieval
+  ---
+  duration_ms: 38.950927
+  type: 'test'
+  ...
+# Subtest: SQLite: chunked evidence verifies hashes and pages across chunk boundaries
+ok 121 - SQLite: chunked evidence verifies hashes and pages across chunk boundaries
+  ---
+  duration_ms: 23.697904
+  type: 'test'
+  ...
+# Subtest: SQLite: database scope, storage version and invalid initial data fail closed
+ok 122 - SQLite: database scope, storage version and invalid initial data fail closed
+  ---
+  duration_ms: 57.68656
+  type: 'test'
+  ...
+# Subtest: SQLite: leases are durable and conflicting reservations cannot steal ownership
+ok 123 - SQLite: leases are durable and conflicting reservations cannot steal ownership
+  ---
+  duration_ms: 46.633618
+  type: 'test'
+  ...
+# Subtest: SQLite: a process crash rolls back partial SQL writes and recovers committed receipts
+ok 124 - SQLite: a process crash rolls back partial SQL writes and recovers committed receipts
+  ---
+  duration_ms: 672.041698
+  type: 'test'
+  ...
+# Subtest: SQLite: an asynchronous or failed live binding fence cannot commit
+ok 125 - SQLite: an asynchronous or failed live binding fence cannot commit
+  ---
+  duration_ms: 80.564989
+  type: 'test'
+  ...
+# Subtest: SQLite: derived indexes rebuild from authoritative history without changing logical digests
+ok 126 - SQLite: derived indexes rebuild from authoritative history without changing logical digests
+  ---
+  duration_ms: 21.160153
+  type: 'test'
+  ...
+# Subtest: SQLite: unknown database formats are refused without modifying user tables
+ok 127 - SQLite: unknown database formats are refused without modifying user tables
+  ---
+  duration_ms: 37.375951
+  type: 'test'
+  ...
+# Subtest: WRK-1..6/HAR-4: source selectors, owner renewal, isolated candidate, successful completion
+ok 128 - WRK-1..6/HAR-4: source selectors, owner renewal, isolated candidate, successful completion
+  ---
+  duration_ms: 6178.532063
+  type: 'test'
+  ...
+# Subtest: WRK-4/6: validation errors restore protocol outputs and safely release the lease
+ok 129 - WRK-4/6: validation errors restore protocol outputs and safely release the lease
+  ---
+  duration_ms: 2630.762963
+  type: 'test'
+  ...
+# Subtest: HAR-10: committed policy change refuses completion and permits explicit reclaim
+ok 130 - HAR-10: committed policy change refuses completion and permits explicit reclaim
+  ---
+  duration_ms: 4048.686633
+  type: 'test'
+  ...
+# Subtest: WRK-3/4: missing journal and unsafe outputs retain the lease for correction
+ok 131 - WRK-3/4: missing journal and unsafe outputs retain the lease for correction
+  ---
+  duration_ms: 3070.939705
+  type: 'test'
+  ...
+# Subtest: WRK MCP: initialize, notifications, tools and all seven local method round trips
+ok 132 - WRK MCP: initialize, notifications, tools and all seven local method round trips
+  ---
+  duration_ms: 1392.301816
+  type: 'test'
+  ...
+# Subtest: managed dependencies are excluded only by an explicit thin manifest; source integrity stays strict
+ok 133 - managed dependencies are excluded only by an explicit thin manifest; source integrity stays strict
+  ---
+  duration_ms: 4.660445
+  type: 'test'
+  ...
+# Subtest: npm executes through node with an argv path containing spaces; failed repair preserves dependencies
+ok 134 - npm executes through node with an argv path containing spaces; failed repair preserves dependencies
+  ---
+  duration_ms: 75.28471
+  type: 'test'
+  ...
+# Subtest: thin installer skips dependencies, reports remote setup steps and retains old version on failed upgrade
+ok 135 - thin installer skips dependencies, reports remote setup steps and retains old version on failed upgrade
+  ---
+  duration_ms: 810.792713
+  type: 'test'
+  ...
+# Subtest: restored release dependencies carry a locked receipt and installation is idempotent
+ok 136 - restored release dependencies carry a locked receipt and installation is idempotent
+  ---
+  duration_ms: 2.256522
+  type: 'test'
+  ...
+# Subtest: Independent durable instances fence competing sessions and survive coordinator/process replacement
+ok 137 - Independent durable instances fence competing sessions and survive coordinator/process replacement
+  ---
+  duration_ms: 1121.955055
+  type: 'test'
+  ...
+# Subtest: Unknown upload and publication outcomes recover the same immutable object/receipt; newly arrived input is never replaced
+ok 138 - Unknown upload and publication outcomes recover the same immutable object/receipt; newly arrived input is never replaced
+  ---
+  duration_ms: 819.465954
+  type: 'test'
+  ...
+# Subtest: Reset fences an in-flight upload first, inventories the late bytes and preserves honest pending purge for unknown outcomes
+ok 139 - Reset fences an in-flight upload first, inventories the late bytes and preserves honest pending purge for unknown outcomes
+  ---
+  duration_ms: 819.720539
+  type: 'test'
+  ...
+# Subtest: Storage failures never acknowledge local-only work; unobserved uploads remain inventoried across reset
+ok 140 - Storage failures never acknowledge local-only work; unobserved uploads remain inventoried across reset
+  ---
+  duration_ms: 903.874203
+  type: 'test'
+  ...
+# Subtest: CAS at the actual head update rejects divergent same-base publication and corrupt or mismatched checkpoints
+ok 141 - CAS at the actual head update rejects divergent same-base publication and corrupt or mismatched checkpoints
+  ---
+  duration_ms: 828.751797
+  type: 'test'
+  ...
+# Subtest: Concurrent retries of one upload retain every late writer in reset inventory
+ok 142 - Concurrent retries of one upload retain every late writer in reset inventory
+  ---
+  duration_ms: 969.278671
+  type: 'test'
+  ...
+# Subtest: contract decisions reject missing capabilities and incompatible schema versions independently
+ok 143 - contract decisions reject missing capabilities and incompatible schema versions independently
+  ---
+  duration_ms: 1.269173
+  type: 'test'
+  ...
+# Subtest: approved release still rejects changed bytes in the same process after discovery was cached
+ok 144 - approved release still rejects changed bytes in the same process after discovery was cached
+  ---
+  duration_ms: 179.418991
+  type: 'test'
+  ...
+# Subtest: an approved identity with incompatible contracts fails closed before runtime work
+ok 145 - an approved identity with incompatible contracts fails closed before runtime work
+  ---
+  duration_ms: 258.318051
+  type: 'test'
+  ...
+# Subtest: only the empty untracked indexer lock is operational state
+ok 146 - only the empty untracked indexer lock is operational state
+  ---
+  duration_ms: 742.423204
+  type: 'test'
+  ...
+# Subtest: Node indexer registers are operational state but arbitrary or tracked files are drafts
+ok 147 - Node indexer registers are operational state but arbitrary or tracked files are drafts
+  ---
+  duration_ms: 782.299776
+  type: 'test'
+  ...
+# Subtest: approved Harness upgrade preserves knowledge, drains work and retains exact checkpoint identities
+ok 148 - approved Harness upgrade preserves knowledge, drains work and retains exact checkpoint identities
+  ---
+  duration_ms: 9539.555942
+  type: 'test'
+  ...
+# Subtest: config-3 upgrade preserves the provider selection and reopens its snapshot
+ok 149 - config-3 upgrade preserves the provider selection and reopens its snapshot
+  ---
+  duration_ms: 4643.08641
+  type: 'test'
+  ...
+# Subtest: HTTPS termination proxies official MCP negotiation, authorization, work, reconnect and redacted logs
+ok 150 - HTTPS termination proxies official MCP negotiation, authorization, work, reconnect and redacted logs
+  ---
+  duration_ms: 2153.731376
+  type: 'test'
+  ...
+# Subtest: HTTPS acceptance redaction check refuses credential, observation and upload leakage
+ok 151 - HTTPS acceptance redaction check refuses credential, observation and upload leakage
+  ---
+  duration_ms: 0.890493
+  type: 'test'
+  ...
+# Subtest: issue11 operator toolkit: isolated preparation, auth refusals, measured bridge and content-free collection
+ok 152 - issue11 operator toolkit: isolated preparation, auth refusals, measured bridge and content-free collection
+  ---
+  duration_ms: 4196.638633
+  type: 'test'
+  ...
+# Subtest: remote discovery refuses missing operations, incompatible schemas and stale prompt bodies despite sufficient counts
+ok 153 - remote discovery refuses missing operations, incompatible schemas and stale prompt bodies despite sufficient counts
+  ---
+  duration_ms: 31.052898
+  type: 'test'
+  ...
+# Subtest: Recognized v0.2.0 config: common commands give runnable preflight, preserve bytes, explicit apply archives metadata
+ok 154 - Recognized v0.2.0 config: common commands give runnable preflight, preserve bytes, explicit apply archives metadata
+  ---
+  duration_ms: 1945.56746
+  type: 'test'
+  ...
+# Subtest: Malformed/unknown versions and corrupt current configs do not masquerade as migratable
+ok 155 - Malformed/unknown versions and corrupt current configs do not masquerade as migratable
+  ---
+  duration_ms: 2355.640599
+  type: 'test'
+  ...
+# Subtest: Installer reports legacy migration in ordinary and deferred modes without changing the runtime
+ok 156 - Installer reports legacy migration in ordinary and deferred modes without changing the runtime
+  ---
+  duration_ms: 1903.228456
+  type: 'test'
+  ...
+# Subtest: Installer read-only readiness distinguishes unresolved, absent and corrupt hints; schema 3 remains supported
+ok 157 - Installer read-only readiness distinguishes unresolved, absent and corrupt hints; schema 3 remains supported
+  ---
+  duration_ms: 1705.159195
+  type: 'test'
+  ...
+# Subtest: Chelm init, submit, index, verify and read run without Python or Node launchers on PATH
+ok 158 - Chelm init, submit, index, verify and read run without Python or Node launchers on PATH
+  ---
+  duration_ms: 1593.366239
+  type: 'test'
+  ...
+# Subtest: Owned timeout occurs after child startup, kills descendants, preserves unrelated sentinel
+ok 159 - Owned timeout occurs after child startup, kills descendants, preserves unrelated sentinel
+  ---
+  duration_ms: 3076.239191
+  type: 'test'
+  ...
+# Subtest: Abrupt caller termination leaves supervisor able to clean its owned child tree
+ok 160 - Abrupt caller termination leaves supervisor able to clean its owned child tree
+  ---
+  duration_ms: 342.694669
+  type: 'test'
+  ...
+# Subtest: Owned normal success and thrown error preserve exit/output and remove descendants
+ok 161 - Owned normal success and thrown error preserve exit/output and remove descendants
+  ---
+  duration_ms: 428.647866
+  type: 'test'
+  ...
+# Subtest: ownedProcessAsync: timeout after child startup kills descendants and preserves unrelated sentinel
+ok 162 - ownedProcessAsync: timeout after child startup kills descendants and preserves unrelated sentinel
+  ---
+  duration_ms: 3082.892197
+  type: 'test'
+  ...
+# Subtest: ownedProcessAsync: abrupt caller termination leaves supervisor able to clean its owned child tree
+ok 163 - ownedProcessAsync: abrupt caller termination leaves supervisor able to clean its owned child tree
+  ---
+  duration_ms: 305.18658
+  type: 'test'
+  ...
+# Subtest: ownedProcessAsync: normal success and thrown error preserve exit/output and remove descendants
+ok 164 - ownedProcessAsync: normal success and thrown error preserve exit/output and remove descendants
+  ---
+  duration_ms: 392.413312
+  type: 'test'
+  ...
+# Subtest: Async supervision preserves finite stdin/output and reports spawn and buffer failures
+ok 165 - Async supervision preserves finite stdin/output and reports spawn and buffer failures
+  ---
+  duration_ms: 343.422535
+  type: 'test'
+  ...
+# Subtest: CLI finite stdin EOF: empty/malformed input is usage; valid JSON reaches runtime handling
+ok 166 - CLI finite stdin EOF: empty/malformed input is usage; valid JSON reaches runtime handling
+  ---
+  duration_ms: 286.278464
+  type: 'test'
+  ...
+# Subtest: Injected async scenario hang reaches its own finite budget before the file/suite limit
+ok 167 - Injected async scenario hang reaches its own finite budget before the file/suite limit
+  ---
+  duration_ms: 272.714899
+  type: 'test'
+  ...
+# Subtest: PAR-12/13/15/20/22: fixed lease, inspection, lookup, baseline and sandbox boundaries
+ok 168 - PAR-12/13/15/20/22: fixed lease, inspection, lookup, baseline and sandbox boundaries
+  ---
+  duration_ms: 3276.372276
+  type: 'test'
+  ...
+# Subtest: PAR-1..5: fixed byte-format/chunk/key fixtures, exactly one indexing pass and message limits
+ok 169 - PAR-1..5: fixed byte-format/chunk/key fixtures, exactly one indexing pass and message limits
+  ---
+  duration_ms: 2575.061885
+  type: 'test'
+  ...
+# Subtest: PAR-18/19/21/22/23: fixed request/claim bounds, archived baseline and safe sandbox recreation
+ok 170 - PAR-18/19/21/22/23: fixed request/claim bounds, archived baseline and safe sandbox recreation
+  ---
+  duration_ms: 5530.639102
+  type: 'test'
+  ...
+# Subtest: TST-5: published synthetic parity fixture preserves history, views, answers, journals and subject counts
+ok 171 - TST-5: published synthetic parity fixture preserves history, views, answers, journals and subject counts
+  ---
+  duration_ms: 4385.388044
+  type: 'test'
+  ...
+# Subtest: Reference evidence retains target misses, partial attempts and raw retrieval/exclusion boundaries
+ok 172 - Reference evidence retains target misses, partial attempts and raw retrieval/exclusion boundaries
+  ---
+  duration_ms: 3.862793
+  type: 'test'
+  ...
+# Subtest: Reference CLI refuses ambiguous contexts, duplicate flags and unbounded/missing inputs
+ok 173 - Reference CLI refuses ambiguous contexts, duplicate flags and unbounded/missing inputs
+  ---
+  duration_ms: 1.106799
+  type: 'test'
+  ...
+# Subtest: Reference collection preserves failed reports and checksums; refuses reuse and package-local writes
+ok 174 - Reference collection preserves failed reports and checksums; refuses reuse and package-local writes
+  ---
+  duration_ms: 312.151399
+  type: 'test'
+  ...
+# Subtest: MCP diagnostics correlate reused sockets and aborted bodies without retaining private input
+ok 175 - MCP diagnostics correlate reused sockets and aborted bodies without retaining private input
+  ---
+  duration_ms: 46.419586
+  type: 'test'
+  ...
+# Subtest: A throwing optional MCP diagnostics callback cannot break requests or shutdown
+ok 176 - A throwing optional MCP diagnostics callback cannot break requests or shutdown
+  ---
+  duration_ms: 16.191316
+  type: 'test'
+  ...
+# Subtest: Routing policy schema rejects ambiguous trust, unsupported modes/scopes/bounds and require fallback
+ok 177 - Routing policy schema rejects ambiguous trust, unsupported modes/scopes/bounds and require fallback
+  ---
+  duration_ms: 3.395117
+  type: 'test'
+  ...
+# Subtest: Durable bounded grace survives polls, heartbeats, restart, expiry, incompatibility and rollback without starvation
+ok 178 - Durable bounded grace survives polls, heartbeats, restart, expiry, incompatibility and rollback without starvation
+  ---
+  duration_ms: 27.148443
+  type: 'test'
+  ...
+# Subtest: Scope, capability negotiation, allowlist, queue order and request-supplied identity do not grant eligibility
+ok 179 - Scope, capability negotiation, allowlist, queue order and request-supplied identity do not grant eligibility
+  ---
+  duration_ms: 7.418343
+  type: 'test'
+  ...
+# Subtest: CAS preview/apply is atomic and read-only preview leaves memory, intake, pending and guidance intact
+ok 180 - CAS preview/apply is atomic and read-only preview leaves memory, intake, pending and guidance intact
+  ---
+  duration_ms: 2259.44968
+  type: 'test'
+  ...
+# Subtest: Config-2 local/file/stdio and remote queue enforce preference, retain owner retry and allow submission after a switch
+ok 181 - Config-2 local/file/stdio and remote queue enforce preference, retain owner retry and allow submission after a switch
+  ---
+  duration_ms: 4877.791829
+  type: 'test'
+  ...
+# Subtest: Two independent authenticated MCP clients compete, server restart retains clocks, runtime access precedes registration
+ok 182 - Two independent authenticated MCP clients compete, server restart retains clocks, runtime access precedes registration
+  ---
+  duration_ms: 2546.324988
+  type: 'test'
+  ...
+# Subtest: Require mode covers no-inbox cognitive tasks, multi-instance disjoint quotas, local identity and owner recovery
+ok 183 - Require mode covers no-inbox cognitive tasks, multi-instance disjoint quotas, local identity and owner recovery
+  ---
+  duration_ms: 2765.00278
+  type: 'test'
+  ...
+# Subtest: Provider memory-worker v3 local/remote enforcement and unchanged request retry survive policy change and lost claim response
+ok 184 - Provider memory-worker v3 local/remote enforcement and unchanged request retry survive policy change and lost claim response
+  ---
+  duration_ms: 7060.470294
+  type: 'test'
+  ...
+# Subtest: Complete checkpoints retain effective policy/grace and clear readiness; disabled configuration preserves legacy clients
+ok 185 - Complete checkpoints retain effective policy/grace and clear readiness; disabled configuration preserves legacy clients
+  ---
+  duration_ms: 3186.856558
+  type: 'test'
+  ...
+# Subtest: Unknown claim/publication remains reserved past expiry and cannot be rerouted by fallback
+ok 186 - Unknown claim/publication remains reserved past expiry and cannot be rerouted by fallback
+  ---
+  duration_ms: 3457.285997
+  type: 'test'
+  ...
+# Subtest: Integration/review stays with original owner through require-policy switch and unknown commit reconciliation
+ok 187 - Integration/review stays with original owner through require-policy switch and unknown commit reconciliation
+  ---
+  duration_ms: 6447.749665
+  type: 'test'
+  ...
+# Subtest: Runtime schema seed, local preferred registration and reserved-principal refusal are explicit
+ok 188 - Runtime schema seed, local preferred registration and reserved-principal refusal are explicit
+  ---
+  duration_ms: 3063.849556
+  type: 'test'
+  ...
+# Subtest: Routing schema/tool/spec declarations stay aligned across optional bindings
+ok 189 - Routing schema/tool/spec declarations stay aligned across optional bindings
+  ---
+  duration_ms: 1.563066
+  type: 'test'
+  ...
+# Subtest: Provider publication response loss is recovered once after switch and expired owner deadline
+ok 190 - Provider publication response loss is recovered once after switch and expired owner deadline
+  ---
+  duration_ms: 4544.647833
+  type: 'test'
+  ...
+# Subtest: Independent work clocks allow oldest fallback without a newer item renewing its grace
+ok 191 - Independent work clocks allow oldest fallback without a newer item renewing its grace
+  ---
+  duration_ms: 13.572597
+  type: 'test'
+  ...
+# Subtest: Cognitive result response loss recovers the same receipt after require selection changes
+ok 192 - Cognitive result response loss recovers the same receipt after require selection changes
+  ---
+  duration_ms: 2428.986753
+  type: 'test'
+  ...
+# Subtest: Optional D1/R2 adapter executes conditional SQL on independent SQLite connections and immutable bucket semantics
+ok 193 - Optional D1/R2 adapter executes conditional SQL on independent SQLite connections and immutable bucket semantics
+  ---
+  duration_ms: 1938.39634
+  type: 'test'
+  ...
+# Subtest: Authenticated real HTTP binding saves, loses workspace, restores exact history/citations, accepts new evidence and fences a late reset worker
+ok 194 - Authenticated real HTTP binding saves, loses workspace, restores exact history/citations, accepts new evidence and fences a late reset worker
+  ---
+  duration_ms: 7118.70194
+  type: 'test'
+  ...
+# Subtest: Transport rejects redirects, unauthenticated reads and oversized bodies without falling back
+ok 195 - Transport rejects redirects, unauthenticated reads and oversized bodies without falling back
+  ---
+  duration_ms: 2.34834
+  type: 'test'
+  ...
+# Subtest: VP-021 phases: disabled fields, enabled refresh/submit/failure, no carryover
+ok 196 - VP-021 phases: disabled fields, enabled refresh/submit/failure, no carryover
+  ---
+  duration_ms: 4855.93188
+  type: 'test'
+  ...
+# Subtest: VP-021 overlapping operation contexts isolate successful and failing phases
+ok 197 - VP-021 overlapping operation contexts isolate successful and failing phases
+  ---
+  duration_ms: 728.538939
+  type: 'test'
+  ...
+# Subtest: VP-021 kill before shard persistence does not invent a completed sample
+ok 198 - VP-021 kill before shard persistence does not invent a completed sample
+  ---
+  duration_ms: 147.648085
+  type: 'test'
+  ...
+# Subtest: VP-021 out-of-order summary publisher preserves persisted counters and restart repairs cache
+ok 199 - VP-021 out-of-order summary publisher preserves persisted counters and restart repairs cache
+  ---
+  duration_ms: 145.648015
+  type: 'test'
+  ...
+# Subtest: VP-021 killed summary publisher preserves persisted counters and restart repairs cache
+ok 200 - VP-021 killed summary publisher preserves persisted counters and restart repairs cache
+  ---
+  duration_ms: 177.615903
+  type: 'test'
+  ...
+# Subtest: VP-021 retention, corrupt shards, saturation and bounded percentile window
+ok 201 - VP-021 retention, corrupt shards, saturation and bounded percentile window
+  ---
+  duration_ms: 767.966287
+  type: 'test'
+  ...
+# Subtest: operation logs contain baseline identity, optional real phases, nullable usage and no private content
+ok 202 - operation logs contain baseline identity, optional real phases, nullable usage and no private content
+  ---
+  duration_ms: 4638.24589
+  type: 'test'
+  ...
+# Subtest: read metrics track 100 results, failures and lock-free concurrent processes; status writes nothing
+ok 203 - read metrics track 100 results, failures and lock-free concurrent processes; status writes nothing
+  ---
+  duration_ms: 3450.860819
+  type: 'test'
+  ...
+# Subtest: 24-hour summary handles rotation, cutoff and partial/corrupt records without writes
+ok 204 - 24-hour summary handles rotation, cutoff and partial/corrupt records without writes
+  ---
+  duration_ms: 795.841855
+  type: 'test'
+  ...
+# Subtest: remote usage is durable, retry-fenced and correlated with publication run
+ok 205 - remote usage is durable, retry-fenced and correlated with publication run
+  ---
+  duration_ms: 2836.991363
+  type: 'test'
+  ...
+# Subtest: VI-021: intake, duplicate, refresh, failure and reset emit the exact baseline envelope; reads stay unlogged
+ok 206 - VI-021: intake, duplicate, refresh, failure and reset emit the exact baseline envelope; reads stay unlogged
+  ---
+  duration_ms: 2784.749154
+  type: 'test'
+  ...
+# Subtest: VI-021: local and remote no-work preserve validated executor; rejected ownership exposes none
+ok 207 - VI-021: local and remote no-work preserve validated executor; rejected ownership exposes none
+  ---
+  duration_ms: 2044.504172
+  type: 'test'
+  ...
+# Subtest: VI-021: stale-lock recovery and failed logging preserve committed results and original errors
+ok 208 - VI-021: stale-lock recovery and failed logging preserve committed results and original errors
+  ---
+  duration_ms: 1188.493424
+  type: 'test'
+  ...
+# Subtest: VI-021: actual rotation retains five files and independent process appends remain parseable
+ok 209 - VI-021: actual rotation retains five files and independent process appends remain parseable
+  ---
+  duration_ms: 880.517495
+  type: 'test'
+  ...
+# Subtest: VI-021: all private content classes are excluded on real command, upload and error paths
+ok 210 - VI-021: all private content classes are excluded on real command, upload and error paths
+  ---
+  duration_ms: 2059.705839
+  type: 'test'
+  ...
+# Subtest: Test shards cover every file once, retain every repeat and propagate a failed attempt
+ok 211 - Test shards cover every file once, retain every repeat and propagate a failed attempt
+  ---
+  duration_ms: 3969.357566
+  type: 'test'
+  ...
+# Subtest: Runner emits a heartbeat before completion and retains a timed-out attempt
+ok 212 - Runner emits a heartbeat before completion and retains a timed-out attempt
+  ---
+  duration_ms: 16230.935003
+  type: 'test'
+  ...
+# Subtest: Windows coverage gate rejects missing, overlapping, mixed-package and masked-failure evidence
+ok 213 - Windows coverage gate rejects missing, overlapping, mixed-package and masked-failure evidence
+  ---
+  duration_ms: 123.237824
+  type: 'test'
+  ...
+# Subtest: APP-11/12: parity chunking and byte identity
+ok 214 - APP-11/12: parity chunking and byte identity
+  ---
+  duration_ms: 2.934794
+  type: 'test'
+  ...
+# Subtest: SEC-2: paths reject traversal, drives, reserved Git and links
+ok 215 - SEC-2: paths reject traversal, drives, reserved Git and links
+  ---
+  duration_ms: 1.417597
+  type: 'test'
+  ...
+# Subtest: NFR-5: conversation tail reads bounded blocks and preserves UTF-8
+ok 216 - NFR-5: conversation tail reads bounded blocks and preserves UTF-8
+  ---
+  duration_ms: 45.707919
+  type: 'test'
+  ...
+# Subtest: NFR-6: exclusive cross-process operation lock refuses a second caller
+ok 217 - NFR-6: exclusive cross-process operation lock refuses a second caller
+  ---
+  duration_ms: 3.3629
+  type: 'test'
+  ...
+# Subtest: CON-1: CLI rejects duplicate/incomplete flags
+ok 218 - CON-1: CLI rejects duplicate/incomplete flags
+  ---
+  duration_ms: 0.271158
+  type: 'test'
+  ...
+# Subtest: CON-2: launching a CLI through an OS path alias still emits JSON
+ok 219 - CON-2: launching a CLI through an OS path alias still emits JSON
+  ---
+  duration_ms: 104.927835
+  type: 'test'
+  ...
+# Subtest: NFR-1: unloaded Windows profiles use the actual OS SID and fail closed on lookup errors
+ok 220 - NFR-1: unloaded Windows profiles use the actual OS SID and fail closed on lookup errors
+  ---
+  duration_ms: 0.720886
+  type: 'test'
+  ...
+1..220
+# tests 220
+# suites 0
+# pass 220
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 132507.9952

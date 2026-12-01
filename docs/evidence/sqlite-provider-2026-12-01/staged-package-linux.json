@@ -1,0 +1,84 @@
+{
+  "platform": "linux",
+  "os_release": "6.18.64",
+  "node": "v24.22.3",
+  "packages": {
+    "host": {
+      "version": "1.5.0",
+      "manifest_sha256": "5843b6fdfaa6f2e40f697dc78ff2574af6d1d6a0b53012c6fece32e176d2abc4"
+    },
+    "harness": {
+      "version": "0.16.0",
+      "manifest_sha256": "8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4"
+    },
+    "provider": {
+      "version": "0.16.0",
+      "manifest_sha256": "8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4"
+    }
+  },
+  "test_files": [
+    "tests/checkpoint.test.mjs",
+    "tests/conformance/alignment.test.mjs",
+    "tests/conformance/app-contract.test.mjs",
+    "tests/conformance/cognitive.test.mjs",
+    "tests/conformance/mcp-success.test.mjs",
+    "tests/conformance/memory-provider.test.mjs",
+    "tests/conformance/package.test.mjs",
+    "tests/conformance/process-recovery.test.mjs",
+    "tests/conformance/recovery.test.mjs",
+    "tests/conformance/release-pair.test.mjs",
+    "tests/conformance/remote-boundaries.test.mjs",
+    "tests/conformance/remote.test.mjs",
+    "tests/conformance/requirement-map.test.mjs",
+    "tests/conformance/sqlite-memory-provider.test.mjs",
+    "tests/conformance/worker-contract.test.mjs",
+    "tests/dependencies.test.mjs",
+    "tests/durable-session.test.mjs",
+    "tests/harness-compatibility.test.mjs",
+    "tests/harness-upgrade.test.mjs",
+    "tests/https-proxy.test.mjs",
+    "tests/issue11-acceptance.test.mjs",
+    "tests/migration-guidance.test.mjs",
+    "tests/node-runtime.test.mjs",
+    "tests/owned-process.test.mjs",
+    "tests/parity/boundaries.test.mjs",
+    "tests/parity/intake-worker.test.mjs",
+    "tests/parity/parity.test.mjs",
+    "tests/reference-acceptance.test.mjs",
+    "tests/remote-diagnostics.test.mjs",
+    "tests/routing.test.mjs",
+    "tests/session-transport.test.mjs",
+    "tests/telemetry-acceptance.test.mjs",
+    "tests/telemetry.test.mjs",
+    "tests/test-policy.test.mjs",
+    "tests/unit.test.mjs"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "elapsed_ms": 132642,
+      "exit": 0,
+      "counts": {
+        "tests": 220,
+        "pass": 220,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "log": "tests-supported-linux-1.log"
+    }
+  ],
+  "harness_backend": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "timing": {
+    "platform": "linux",
+    "harness_version": "0.16.0",
+    "suite_seconds": 146.04235374299992,
+    "tst9_under_10_minutes": true
+  },
+  "archive_sha256": "679791ee0fff146ff9a0b1008dc89bdd96e116172d307b6cadadf42694de5827",
+  "scope": "Local staged implementation build before final evidence-only update; no release publication. Source identity and exact package manifests are retained below."
+}
