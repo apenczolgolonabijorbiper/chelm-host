@@ -1,0 +1,92 @@
+{
+  "platform": "linux",
+  "os_release": "6.18.64",
+  "node": "v24.22.3",
+  "policy": {
+    "concurrency": 4,
+    "repeat": 1,
+    "label": "sqlite",
+    "attempt-ms": 600000,
+    "file": "tests/conformance/sqlite-memory-provider.test.mjs",
+    "report": "dist/sqlite"
+  },
+  "harness": null,
+  "provider_harness": "/workspace/scratch/62dbf983a583/latest-upstreams/golem-harness",
+  "all_test_files": [
+    "tests/checkpoint.test.mjs",
+    "tests/conformance/alignment.test.mjs",
+    "tests/conformance/app-contract.test.mjs",
+    "tests/conformance/cognitive.test.mjs",
+    "tests/conformance/mcp-success.test.mjs",
+    "tests/conformance/memory-provider.test.mjs",
+    "tests/conformance/package.test.mjs",
+    "tests/conformance/process-recovery.test.mjs",
+    "tests/conformance/recovery.test.mjs",
+    "tests/conformance/release-pair.test.mjs",
+    "tests/conformance/remote-boundaries.test.mjs",
+    "tests/conformance/remote.test.mjs",
+    "tests/conformance/requirement-map.test.mjs",
+    "tests/conformance/sqlite-memory-provider.test.mjs",
+    "tests/conformance/worker-contract.test.mjs",
+    "tests/dependencies.test.mjs",
+    "tests/durable-session.test.mjs",
+    "tests/harness-compatibility.test.mjs",
+    "tests/harness-upgrade.test.mjs",
+    "tests/https-proxy.test.mjs",
+    "tests/issue11-acceptance.test.mjs",
+    "tests/migration-guidance.test.mjs",
+    "tests/node-runtime.test.mjs",
+    "tests/owned-process.test.mjs",
+    "tests/parity/boundaries.test.mjs",
+    "tests/parity/intake-worker.test.mjs",
+    "tests/parity/parity.test.mjs",
+    "tests/reference-acceptance.test.mjs",
+    "tests/remote-diagnostics.test.mjs",
+    "tests/routing.test.mjs",
+    "tests/session-transport.test.mjs",
+    "tests/telemetry-acceptance.test.mjs",
+    "tests/telemetry.test.mjs",
+    "tests/test-policy.test.mjs",
+    "tests/unit.test.mjs"
+  ],
+  "test_files": [
+    "tests/conformance/sqlite-memory-provider.test.mjs"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "elapsed_ms": 2219,
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "counts": {
+        "tests": 29,
+        "pass": 29,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "log": "tests-sqlite-linux-1.log",
+      "max_concurrent_supervised_commands": 0,
+      "commands": [
+        {
+          "phase": "sqlite suite attempt 1",
+          "pid": 14,
+          "supervisor_pid": 13,
+          "reason": "exit",
+          "started_ms": 1796112080738.1108,
+          "ended_ms": 1796112082918.5603,
+          "elapsed_ms": 2180,
+          "limit_ms": 600000,
+          "exit": 0
+        }
+      ]
+    }
+  ],
+  "packages": {
+    "provider": {
+      "version": "0.16.0",
+      "manifest_sha256": "8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4"
+    }
+  }
+}

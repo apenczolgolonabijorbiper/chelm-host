@@ -211,7 +211,9 @@ approved provider-capable Harness packages, with per-release archive and manifes
 identities for config-2 and config-3 runtimes. See [Node runtime cutover](docs/NODE_RUNTIME.md) for the published reference and coordinated release process. See
 [provider setup and ownership](docs/MEMORY_PROVIDERS.md) and
 [observed acceptance evidence](docs/MEMORY_PROVIDER_ACCEPTANCE.md). Optional
-SQLite and migration are separate follow-on work; neither is enabled here.
+An optional [host SQLite storage component](docs/SQLITE_MEMORY_PROVIDER.md)
+implements the same memory contract with Node 24+. Runtime activation and
+migration remain separately gated by #36; active runtimes still select JSON/Git.
 # Portable local runtime sessions
 
 Complete settled runtime checkpoints, fenced durable publication and optional

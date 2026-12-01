@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: Chelm SQLite provider: record reads, missing IDs, evidence paging, exact and scoped lookup
+ok 1 - Chelm SQLite provider: record reads, missing IDs, evidence paging, exact and scoped lookup
+  ---
+  duration_ms: 223.520628
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: cursors bind snapshot, selector and collection; deterministic pages
+ok 2 - Chelm SQLite provider: cursors bind snapshot, selector and collection; deterministic pages
+  ---
+  duration_ms: 28.861443
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: identical prepared retries, conflicting keys and cross-snapshot cursors
+ok 3 - Chelm SQLite provider: identical prepared retries, conflicting keys and cross-snapshot cursors
+  ---
+  duration_ms: 58.344993
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: complete isolated cycle, history, artifacts, receipt recovery and idempotency
+ok 4 - Chelm SQLite provider: complete isolated cycle, history, artifacts, receipt recovery and idempotency
+  ---
+  duration_ms: 53.059456
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: refuses source changed without partial completion
+ok 5 - Chelm SQLite provider: refuses source changed without partial completion
+  ---
+  duration_ms: 38.15521
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: refuses policy changed without partial completion
+ok 6 - Chelm SQLite provider: refuses policy changed without partial completion
+  ---
+  duration_ms: 45.533753
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: refuses lease expiry without partial completion
+ok 7 - Chelm SQLite provider: refuses lease expiry without partial completion
+  ---
+  duration_ms: 41.012963
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: refuses base changed without partial completion
+ok 8 - Chelm SQLite provider: refuses base changed without partial completion
+  ---
+  duration_ms: 45.96012
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: refuses interruption before publish without partial completion
+ok 9 - Chelm SQLite provider: refuses interruption before publish without partial completion
+  ---
+  duration_ms: 48.71643
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: response loss recovers durable receipt and does not process twice
+ok 10 - Chelm SQLite provider: response loss recovers durable receipt and does not process twice
+  ---
+  duration_ms: 69.515129
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: candidate mutation and forged writes cannot publish
+ok 11 - Chelm SQLite provider: candidate mutation and forged writes cannot publish
+  ---
+  duration_ms: 49.548955
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects exact quotes
+ok 12 - Chelm SQLite provider: semantic validator rejects exact quotes
+  ---
+  duration_ms: 27.748836
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects attribution
+ok 13 - Chelm SQLite provider: semantic validator rejects attribution
+  ---
+  duration_ms: 28.656403
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects dependency cycle
+ok 14 - Chelm SQLite provider: semantic validator rejects dependency cycle
+  ---
+  duration_ms: 32.784445
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects missing replacement
+ok 15 - Chelm SQLite provider: semantic validator rejects missing replacement
+  ---
+  duration_ms: 31.130533
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects question closure
+ok 16 - Chelm SQLite provider: semantic validator rejects question closure
+  ---
+  duration_ms: 27.078595
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects hypothesis evidence
+ok 17 - Chelm SQLite provider: semantic validator rejects hypothesis evidence
+  ---
+  duration_ms: 25.26404
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic validator rejects verification pointer
+ok 18 - Chelm SQLite provider: semantic validator rejects verification pointer
+  ---
+  duration_ms: 23.840395
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: semantic rebase and abort retain the committed snapshot
+ok 19 - Chelm SQLite provider: semantic rebase and abort retain the committed snapshot
+  ---
+  duration_ms: 42.319178
+  type: 'test'
+  ...
+# Subtest: Chelm SQLite provider: logical transfer preserves two snapshots, byte identities and receipts
+ok 20 - Chelm SQLite provider: logical transfer preserves two snapshots, byte identities and receipts
+  ---
+  duration_ms: 49.51282
+  type: 'test'
+  ...
+# Subtest: SQLite: two connections see atomic cycles and retain snapshot citations and old receipts
+ok 21 - SQLite: two connections see atomic cycles and retain snapshot citations and old receipts
+  ---
+  duration_ms: 47.467848
+  type: 'test'
+  ...
+# Subtest: SQLite: indexed selectors preserve exact physical matching and logical retrieval
+ok 22 - SQLite: indexed selectors preserve exact physical matching and logical retrieval
+  ---
+  duration_ms: 31.158775
+  type: 'test'
+  ...
+# Subtest: SQLite: chunked evidence verifies hashes and pages across chunk boundaries
+ok 23 - SQLite: chunked evidence verifies hashes and pages across chunk boundaries
+  ---
+  duration_ms: 26.214883
+  type: 'test'
+  ...
+# Subtest: SQLite: database scope, storage version and invalid initial data fail closed
+ok 24 - SQLite: database scope, storage version and invalid initial data fail closed
+  ---
+  duration_ms: 52.501375
+  type: 'test'
+  ...
+# Subtest: SQLite: leases are durable and conflicting reservations cannot steal ownership
+ok 25 - SQLite: leases are durable and conflicting reservations cannot steal ownership
+  ---
+  duration_ms: 44.844795
+  type: 'test'
+  ...
+# Subtest: SQLite: a process crash rolls back partial SQL writes and recovers committed receipts
+ok 26 - SQLite: a process crash rolls back partial SQL writes and recovers committed receipts
+  ---
+  duration_ms: 653.875202
+  type: 'test'
+  ...
+# Subtest: SQLite: an asynchronous or failed live binding fence cannot commit
+ok 27 - SQLite: an asynchronous or failed live binding fence cannot commit
+  ---
+  duration_ms: 74.267272
+  type: 'test'
+  ...
+# Subtest: SQLite: derived indexes rebuild from authoritative history without changing logical digests
+ok 28 - SQLite: derived indexes rebuild from authoritative history without changing logical digests
+  ---
+  duration_ms: 21.339634
+  type: 'test'
+  ...
+# Subtest: SQLite: unknown database formats are refused without modifying user tables
+ok 29 - SQLite: unknown database formats are refused without modifying user tables
+  ---
+  duration_ms: 34.011836
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2096.989811
