@@ -80,5 +80,5 @@
     "tst9_under_10_minutes": true
   },
   "archive_sha256": "679791ee0fff146ff9a0b1008dc89bdd96e116172d307b6cadadf42694de5827",
-  "scope": "Local staged implementation build before final evidence-only update; no release publication. Source identity and exact package manifests are retained below."
+  "scope": "Local staged implementation build before the final test-handle cleanup, CI metadata repair and evidence updates; no release publication. The provider implementation is unchanged. Exact package manifests are retained below."
 }

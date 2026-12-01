@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import re
 from pathlib import Path, PurePosixPath
 import shutil
@@ -17,7 +18,18 @@ def digest(data):
 
 def download(url):
     request = urllib.request.Request(url, headers={'User-Agent': 'chelm-host-release-verifier'})
-    with urllib.request.urlopen(request, timeout=120) as response:
+    # CI's shared outbound IP can exhaust the unauthenticated metadata quota.
+    # Never attach the token to release assets or another host. Metadata listing
+    # has no redirect requirement; refuse redirects when sending credentials.
+    token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
+    authenticated = url.startswith('https://api.github.com/repos/apenczolgolonabijorbiper/golem14-harness/releases?') and token
+    if authenticated:
+        request.add_header('Authorization', 'Bearer ' + token)
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+    open_request = urllib.request.build_opener(NoRedirect()).open if authenticated else urllib.request.urlopen
+    with open_request(request, timeout=120) as response:
         payload = response.read(32 * 1024 * 1024 + 1)
     if len(payload) > 32 * 1024 * 1024:
         raise ValueError('Published harness download exceeds 32 MiB')

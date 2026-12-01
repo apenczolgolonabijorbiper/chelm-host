@@ -13,6 +13,22 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 class PublishedPackageTests(unittest.TestCase):
+    def test_metadata_auth_is_scoped_and_redirects_cannot_forward_credentials(self):
+        with patch.dict('os.environ', {'GH_TOKEN':'synthetic-fixture-token'}, clear=True), \
+             patch.object(module.urllib.request, 'build_opener') as opener, \
+             patch.object(module.urllib.request, 'urlopen') as plain:
+            opener.return_value.open.return_value.__enter__.return_value.read.return_value=b'[]'
+            plain.return_value.__enter__.return_value.read.return_value=b'archive'
+            module.download('https://api.github.com/repos/apenczolgolonabijorbiper/golem14-harness/releases?per_page=100&page=1')
+            request=opener.return_value.open.call_args.args[0]
+            self.assertEqual(request.get_header('Authorization'),'Bearer synthetic-fixture-token')
+            handler=opener.call_args.args[0]
+            self.assertIsNone(handler.redirect_request(request,None,302,'redirect',{},'https://elsewhere.invalid/'))
+            for url in ['https://github.com/example/release.zip','https://api.github.com.evil.invalid/releases',
+                        'http://api.github.com/repos/apenczolgolonabijorbiper/golem14-harness/releases?page=1']:
+                module.download(url)
+                self.assertIsNone(plain.call_args.args[0].get_header('Authorization'))
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

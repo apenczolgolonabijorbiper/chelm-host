@@ -148,6 +148,9 @@ macOS with Node 24, retaining test logs, attempt reports, package identity and
 capacity output. Node 22 host jobs retain their JSON coverage; native SQLite
 cases explicitly skip there. Existing build/install behavior is unchanged.
 
+Linux, Windows Server 2022 and macOS each passed all 29 provider/fault cases and
+the small/large capacity fixtures in
+[run 46605173871](https://github.com/apenczolgolonabijorbiper/chelm-host/actions/runs/46605173871).
 Observed evidence and limits are retained under
 [`docs/evidence/sqlite-provider-2026-12-01`](evidence/sqlite-provider-2026-12-01/README.md).
 CI unit/provider qualification is not an IIS deployment, consumer migration or
