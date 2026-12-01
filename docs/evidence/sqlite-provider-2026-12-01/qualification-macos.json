@@ -1,0 +1,68 @@
+{
+  "run_id": 46605173871,
+  "commit": "bbead608890fc7b85d5f717e5d84de5c8cde4e96",
+  "job_id": 142496038735,
+  "url": "https://github.com/apenczolgolonabijorbiper/chelm-host/actions/runs/46605173871/job/142496038735",
+  "tests": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0
+  },
+  "capacity": {
+    "schema_version": 1,
+    "at": "2026-12-01T08:15:15.252Z",
+    "platform": "darwin",
+    "os_release": "25.6.0",
+    "node": "v24.22.3",
+    "harness_manifest_sha256": "8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4",
+    "method": "Sequential synthetic small/large fixtures. No LLM. Includes Harness audit/revalidation costs; exact reads use SQL indexes without memory export. RSS is cumulative process peak (not per sample). No IIS, end-to-end migration or >100 MiB graph claim.",
+    "samples": [
+      {
+        "name": "small",
+        "sources": 20,
+        "pending_sources": 1,
+        "entities": 10,
+        "claims": 40,
+        "sqlite_version": "3.54.1",
+        "database_bytes": 4096,
+        "wal_bytes": 296672,
+        "open_ms": 282.45825,
+        "initialize_and_audit_ms": 37.72162499999996,
+        "exact_lookup_ms": 0.08308300000004465,
+        "context_ms": 10.46591699999999,
+        "context_output_bytes": 2803,
+        "changes_bytes": 1035,
+        "audit_ms": 25.133666000000005,
+        "prepare_validate_ms": 50.05758400000002,
+        "publish_revalidate_ms": 74.90724999999998,
+        "exact_lookup_plan": [
+          "SEARCH records USING INDEX record_lookup (collection=? AND id=? AND first_seq<?)"
+        ],
+        "cumulative_process_peak_rss_mib": 75.484375
+      },
+      {
+        "name": "large",
+        "sources": 1000,
+        "pending_sources": 1,
+        "entities": 1000,
+        "claims": 4000,
+        "sqlite_version": "3.54.1",
+        "database_bytes": 6955008,
+        "wal_bytes": 7045232,
+        "open_ms": 55.87874999999997,
+        "initialize_and_audit_ms": 2366.563292,
+        "exact_lookup_ms": 0.08833400000003166,
+        "context_ms": 1.2548329999999623,
+        "context_output_bytes": 2803,
+        "changes_bytes": 1035,
+        "audit_ms": 1822.1596249999998,
+        "prepare_validate_ms": 2120.5074160000004,
+        "publish_revalidate_ms": 1782.9355409999998,
+        "exact_lookup_plan": [
+          "SEARCH records USING INDEX record_lookup (collection=? AND id=? AND first_seq<?)"
+        ],
+        "cumulative_process_peak_rss_mib": 202.953125
+      }
+    ]
+  }
+}

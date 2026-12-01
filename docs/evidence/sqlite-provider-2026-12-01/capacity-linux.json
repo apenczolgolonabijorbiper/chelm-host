@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "at": "2026-12-01T08:00:46.886Z",
+  "platform": "linux",
+  "os_release": "6.18.64",
+  "node": "v24.22.3",
+  "harness_manifest_sha256": "8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4",
+  "method": "Sequential synthetic small/large fixtures. No LLM. Includes Harness audit/revalidation costs; exact reads use SQL indexes without memory export. RSS is cumulative process peak (not per sample). No IIS, end-to-end migration or >100 MiB graph claim.",
+  "samples": [
+    {
+      "name": "small",
+      "sources": 20,
+      "pending_sources": 1,
+      "entities": 10,
+      "claims": 40,
+      "sqlite_version": "3.54.1",
+      "database_bytes": 4096,
+      "wal_bytes": 292552,
+      "open_ms": 132.505552,
+      "initialize_and_audit_ms": 31.558189,
+      "exact_lookup_ms": 0.09927999999999315,
+      "context_ms": 8.229430000000008,
+      "context_output_bytes": 2803,
+      "changes_bytes": 1035,
+      "audit_ms": 19.307090000000017,
+      "prepare_validate_ms": 52.35469899999998,
+      "publish_revalidate_ms": 35.92756800000001,
+      "exact_lookup_plan": [
+        "SEARCH records USING INDEX record_lookup (collection=? AND id=? AND first_seq<?)"
+      ],
+      "cumulative_process_peak_rss_mib": 61.21875
+    },
+    {
+      "name": "large",
+      "sources": 1000,
+      "pending_sources": 1,
+      "entities": 1000,
+      "claims": 4000,
+      "sqlite_version": "3.54.1",
+      "database_bytes": 6950912,
+      "wal_bytes": 7041112,
+      "open_ms": 74.16786000000002,
+      "initialize_and_audit_ms": 1755.7342520000002,
+      "exact_lookup_ms": 0.08369600000014543,
+      "context_ms": 1.5507169999996222,
+      "context_output_bytes": 2803,
+      "changes_bytes": 1035,
+      "audit_ms": 1483.367698,
+      "prepare_validate_ms": 1836.9881409999998,
+      "publish_revalidate_ms": 1913.248235,
+      "exact_lookup_plan": [
+        "SEARCH records USING INDEX record_lookup (collection=? AND id=? AND first_seq<?)"
+      ],
+      "cumulative_process_peak_rss_mib": 211.0546875
+    }
+  ]
+}

@@ -7,8 +7,10 @@ selected release identity and contracts. The deterministic reference is still
 0.13.0 in `compatibility.json` and `provider-compatibility.json`. See
 [qualification, tested scope and upgrades](HARNESS_COMPATIBILITY.md).
 Source builds cannot substitute for the release. Provider selection is explicit;
-no consumer runtime is automatically changed. Optional SQLite/migration work
-remains separately gated by #35/#36 and is not enabled.
+no consumer runtime is automatically changed. The optional
+[host SQLite storage component](SQLITE_MEMORY_PROVIDER.md) is implemented under
+#35; runtime activation, transport wiring and migration remain gated by #36.
+SQLite is not an accepted runtime selection yet.
 
 ## Ownership and integration
 
@@ -145,5 +147,6 @@ release requires every platform and deployment check to pass.
 
 See `MEMORY_PROVIDER_ACCEPTANCE.md` for observed evidence and remaining gates.
 Phase A is independently scoped from optional SQLite #35 and migration #36.
-Neither optional phase is implemented or enabled; these cannot block the JSON
-architecture implementation, but no migration/cutover acceptance is claimed.
+The optional SQLite storage component has its own conformance and capacity
+evidence. Runtime activation/migration remain disabled under #36; no
+migration/cutover acceptance is claimed.

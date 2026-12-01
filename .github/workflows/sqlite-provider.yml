@@ -1,0 +1,45 @@
+name: Qualify optional SQLite memory provider
+on:
+  pull_request:
+    paths: ['lib/**', 'tests/**', 'tools/**', 'package*.json', '*compatibility.json', '.github/workflows/sqlite-provider.yml']
+  push:
+    branches: [master]
+    paths: ['lib/**', 'tests/**', 'tools/**', 'package*.json', '*compatibility.json', '.github/workflows/sqlite-provider.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sqlite-provider-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  provider:
+    name: SQLite conformance and capacity (${{ matrix.os }}, Node 24)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2022, macos-latest]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - name: Verify the exact published Harness provider package
+        run: python tools/prepare-harness.py --destination ../sqlite-harness
+      - name: Run unmodified Harness conformance and host SQLite fault tests
+        env:
+          CHELM_PROVIDER_HARNESS_ROOT: ../sqlite-harness
+        run: node tools/run-tests.mjs --file tests/conformance/sqlite-memory-provider.test.mjs --label sqlite --report dist/sqlite
+      - name: Measure indexed reads, audits and complete-cycle publication
+        run: node tools/benchmark-sqlite-provider.mjs --harness ../sqlite-harness --output dist/sqlite/capacity.json
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: sqlite-provider-${{ matrix.os }}-node24
+          path: dist/sqlite/
+          if-no-files-found: error

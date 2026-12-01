@@ -3,11 +3,15 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import re
 from pathlib import Path, PurePosixPath
 import shutil
 import tempfile
+import urllib.error
+import urllib.parse
 import urllib.request
+import uuid
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +21,33 @@ def digest(data):
 
 def download(url):
     request = urllib.request.Request(url, headers={'User-Agent': 'chelm-host-release-verifier'})
-    with urllib.request.urlopen(request, timeout=120) as response:
+    # CI's shared outbound IP can exhaust the unauthenticated metadata quota.
+    # Never attach the token to release assets or another host. Metadata listing
+    # has no redirect requirement; refuse redirects when sending credentials.
+    token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
+    authenticated = url.startswith('https://api.github.com/repos/apenczolgolonabijorbiper/golem14-harness/releases?') and token
+    if authenticated:
+        request.add_header('Authorization', 'Bearer ' + token)
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+    open_request = urllib.request.build_opener(NoRedirect()).open if authenticated else urllib.request.urlopen
+    try:
+        response = open_request(request, timeout=120)
+    except urllib.error.HTTPError as error:
+        # A cached GitHub release redirect can contain an expired signed JWT.
+        # Retry that observed transport error once with a fresh unsigned asset
+        # URL. Hash verification in prepare() remains mandatory afterwards.
+        parsed = urllib.parse.urlsplit(url)
+        if error.code != 618 or parsed.scheme != 'https' or parsed.netloc != 'github.com' or '/releases/download/' not in parsed.path:
+            raise
+        error.close()
+        query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+        query.append(('chelm_download_retry', uuid.uuid4().hex))
+        fresh = urllib.parse.urlunsplit(parsed._replace(query=urllib.parse.urlencode(query)))
+        response = urllib.request.urlopen(urllib.request.Request(fresh, headers={
+            'User-Agent':'chelm-host-release-verifier', 'Cache-Control':'no-cache'}), timeout=120)
+    with response:
         payload = response.read(32 * 1024 * 1024 + 1)
     if len(payload) > 32 * 1024 * 1024:
         raise ValueError('Published harness download exceeds 32 MiB')
