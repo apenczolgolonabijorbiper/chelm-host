@@ -16,7 +16,7 @@ import {hash} from '../../lib/util.mjs';
 
 const harness=process.env.CHELM_PROVIDER_HARNESS_ROOT;
 const migrationTest=(name,fn)=>test('Migration: '+name,{skip:!harness||Number(process.versions.node.split('.')[0])<24?'Requires Node 24 and published provider Harness':false},fn);
-function setup(t){const f=fixture(t);t.after(closeSqliteRuntimes);ok('memory','upgrade',f.root,undefined,{harness,apply:true});return f;}
+function setup(t){const f=fixture({after(fn){t.after(()=>{closeSqliteRuntimes();return fn();});}});ok('memory','upgrade',f.root,undefined,{harness,apply:true});return f;}
 const call=(f,cmd,sub,input={})=>execute(cmd,sub,{runtime:f.root},input);
 const work=(f,tool,args={},hooks={})=>remoteCall(f.root,'migration-fixture','chelm_memory_'+tool,args,hooks);
 const binding=w=>({work_id:w.work_id,attempt:w.attempt});
@@ -56,6 +56,7 @@ migrationTest('JSON → SQLite → JSON retains post-cutover corrections, receip
   const plan=await call(f,'memory-migration','plan',{target:'sqlite'});assert.equal(plan.status,'ready');
   assert.equal(config(f.root).memory.kind,'json-git');
   const forward=await migrate(f,'sqlite');assert(fs.existsSync(forward.backup.instance));
+  assert.match((await call(f,'status')).head,/^[a-f0-9]{40}$/);
   assert.equal((await openMemory(config(f.root),oldSnapshot)).meta.snapshot_id,oldSnapshot);
   const correction=await cycle(f,'Corrected fact 😀',{correct:before});
   const sqlite=await openMemory(config(f.root)),sqliteSnapshot=sqlite.meta.snapshot_id;
@@ -76,6 +77,8 @@ migrationTest('JSON → SQLite → JSON retains post-cutover corrections, receip
 
 migrationTest('durable gate blocks writes, cancel retains source and staging, and selection edits fail closed',async t=>{
   const f=setup(t),original=config(f.root).instance.path;
+  const registers=path.join(original,'.golem-indexer-locks');fs.mkdirSync(registers,{recursive:true});const active=path.join(registers,'12345-'+randomUUID());fs.writeFileSync(active,'12345\n');
+  await assert.rejects(call(f,'memory-migration','plan',{target:'sqlite'}),{code:'busy'});fs.rmSync(active);
   const staged=await call(f,'memory-migration','start',{target:'sqlite'});
   await assert.rejects(call(f,'submit',undefined,{groups:[{kind:'record',lines:['blocked']}]}),{code:'migration_in_progress'});
   await assert.rejects(work(f,'next',{request_id:'blocked',executor}),{code:'migration_in_progress'});
@@ -170,6 +173,7 @@ migrationTest('authorized cognitive learning publishes once in SQLite and surviv
   }
   const candidate={...binding(w),outputs},valid=await remote('chelm_validate_candidate',candidate);
   await remote('chelm_submit_candidate',{...candidate,candidate_digest:valid.candidate_digest,submission_id:'learning-result'});
+  assert.equal((await call(f,'task','get',{task_id:task.task_id})).task.stale,false);
   const learning=await call(f,'task','learning',{task_id:task.task_id,work_id:w.work_id,allowed:true,reference:'Fixture application authorization'});
   assert.equal(learning.learning.state,'committed',JSON.stringify(learning));
   assert.deepEqual((await call(f,'task','learning',{task_id:task.task_id,work_id:w.work_id,allowed:true,reference:'Retry'})).learning,learning.learning);

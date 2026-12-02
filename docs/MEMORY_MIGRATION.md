@@ -39,8 +39,8 @@ All original verification outcomes and receipts are copied verbatim.
 The JSON destination must fit the current 64 MiB Git-tree envelope, including a
 1 MiB control-file reserve, and all Harness graph/item limits. Preflight audits
 and budgets every retained logical snapshot before creating backups or staging.
-Its estimated work includes repeated historical records and source bytes. Oversize histories remain in SQLite until the owner chooses a
-supported scope. The estimate is conservative and filesystem capacity can still
+Its estimated work includes repeated historical records and source bytes.
+Oversize histories remain in SQLite until the owner chooses a supported scope. The estimate is conservative and filesystem capacity can still
 change; an I/O failure leaves source authority and the durable gate intact.
 
 `verify` checks the stream SHA-256, full Harness semantic audit, exact source-byte
@@ -78,6 +78,8 @@ Receipt recovery settles an interrupted control-lease release. Learning uses the
 same Harness validators with explicit application authorization and SQL publication.
 Ordinary exact SQL record reads do not import/export or enumerate semantic memory.
 Read-model refresh, validation and lifecycle updates still perform full audits.
+Read-model `head` remains the real Git control commit; `snapshot_id` identifies
+the canonical logical memory. Cognitive freshness compares logical snapshots.
 
 Named Git snapshots keep their actual Git identities in retained history. Named
 SQLite snapshots remain readable from the retained SQLite archive after reversal.
