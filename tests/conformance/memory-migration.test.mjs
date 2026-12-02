@@ -177,3 +177,16 @@ migrationTest('authorized cognitive learning publishes once in SQLite and surviv
   assert.equal((await opened.memory.read(opened.meta.snapshot_id,'hypotheses',proposal.hypothesis_id)).statement,proposal.statement);
   assert.equal((await call(f,'task','get',{task_id:task.task_id})).task.learning.state,'committed');
 });
+
+migrationTest('custom guidance paths are fenced and selected kind sections remain bound after lease release',async t=>{
+  const f=setup(t),instance=config(f.root).instance.path;
+  f.write('custom/core.md','Custom core guidance.');f.write('custom/record.md','Record-specific guidance.');
+  f.write('golem.config.json',{schema_version:1,profile:{path:'custom/core.md',sections:[{id:'records',path:'custom/record.md',kinds:['record']}]}});
+  git(instance,'add','.');git(instance,'-c','user.name=Fixture','-c','user.email=fixture@local','commit','-qm','Custom guidance fixture');
+  await migrate(f,'sqlite');await cycle(f,'A record.');
+  const opened=await openMemory(config(f.root));assert(opened.meta.policy.guidance.includes('Record-specific guidance.'));
+  assert.deepEqual(opened.meta.policy_kinds,['record']);
+  let w,core;
+  await assert.rejects(cycle(f,'Another record.',{beforeSubmit({w:unit}){w=unit;core=path.join(config(f.root).instance.path,'custom/core.md');fs.appendFileSync(core,'Changed');}}),{code:'policy_changed'});
+  fs.writeFileSync(core,'Custom core guidance.');await work(f,'abandon',binding(w));
+});
