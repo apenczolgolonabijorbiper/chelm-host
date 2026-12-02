@@ -5,12 +5,11 @@ Harness memory-provider contract entirely inside Chelm. It uses public semantics
 validation, retrieval and transfer from an integrity-verified published Harness.
 Harness cognitive code, logical record meanings and worker schemas are unchanged.
 
-This is the storage component for Phase B. **Runtime activation, intake/lease
-transport wiring, backup/restore integration, migration and cutover are reserved
-for #36.** `chelm.runtime.json` still accepts only the existing `json-git`
-selection. Changing its provider name is refused. No consumer data is imported,
-no database is selected automatically, and a database error never falls back to
-JSON. This boundary prevents two canonical stores from serving one runtime.
+Runtime integration and verified bidirectional migration are implemented by
+[the explicit owner workflow](MEMORY_MIGRATION.md) under #36. Existing runtimes
+continue using JSON/Git until a verified activation. Editing the provider name
+alone cannot select a database, and a database failure never falls back to JSON.
+No runtime upgrade, consumer migration or release happens automatically.
 
 ## Runtime and packaging
 
