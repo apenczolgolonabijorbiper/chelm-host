@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "kind": "vendor scripted fixtures and deterministic package build; no LLM or consumer deployment",
+  "source_commit": "fa3ddfe07276c571c65257a7917c205d3e77fba6",
+  "source_tree": "17a4ac6ed8bd4dc4594d413cd7e75d7e1f4c394a",
+  "platform": "linux",
+  "os_release": "6.18.64",
+  "node": "v24.22.3",
+  "harness": {
+    "version": "0.16.0",
+    "manifest_sha256": "8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4"
+  },
+  "provider_harness": {
+    "version": "0.16.0",
+    "manifest_sha256": "8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4"
+  },
+  "host_suite": [
+    {
+      "elapsed_ms": 143082,
+      "exit": 0,
+      "counts": {
+        "tests": 231,
+        "pass": 231,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "backend_suite": {
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "skipped": 0
+  },
+  "downloader_suite": {
+    "tests": 17,
+    "pass": 17,
+    "fail": 0
+  },
+  "package": {
+    "version": "1.5.0",
+    "archive_sha256": "bfe852c4452eb0e9c96f4ad224a1e0e6157834d6f4c3a108cf1377d72b2be3e4",
+    "manifest_sha256": "5a320ce4d7bc4f7dd2bbef80bf9710d29638597c63b359830665c4f10fb5dc88",
+    "release_published": false
+  },
+  "platform_workflow": "https://github.com/apenczolgolonabijorbiper/chelm-host/actions/runs/46844029109",
+  "consumer_runtime_changed": false,
+  "observed_platform_jobs": [
+    {
+      "platform": "ubuntu-latest",
+      "job_id": 143331677066,
+      "conclusion": "success"
+    },
+    {
+      "platform": "windows-2022",
+      "job_id": 143331676791,
+      "conclusion": "success"
+    },
+    {
+      "platform": "macos-latest",
+      "job_id": 143331676367,
+      "status_at_recording": "queued"
+    }
+  ]
+}

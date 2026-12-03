@@ -85,7 +85,7 @@ def candidate_identity(version, archive=None, sha256=None):
     return {'version':version, 'archive':name, 'archive_sha256':asset['digest'][7:],
             'manifest_sha256':manifest_hash, 'release_url':release['html_url']}
 
-def prepare(destination, version=None, archive=None, candidate=False, sha256=None):
+def prepare(destination, version=None, archive=None, candidate=False, sha256=None, retain_archive=None):
     version = version or json.loads((ROOT / 'compatibility.json').read_text())['published_harness']['version']
     pinned = candidate_identity(version, archive, sha256) if candidate else approved().get(version)
     if not pinned:
@@ -137,6 +137,13 @@ def prepare(destination, version=None, archive=None, candidate=False, sha256=Non
             if destination.exists():
                 destination.rmdir()
             shutil.move(str(stage), str(destination))
+    # Retain exactly the verified transport bytes for downstream offline checks.
+    # Repacking the extracted files would change the approved archive identity.
+    if retain_archive:
+        retained = Path(retain_archive)
+        retained.parent.mkdir(parents=True, exist_ok=True)
+        if not archive or retained.resolve() != Path(archive).resolve():
+            retained.write_bytes(payload)
     report = {**pinned, 'files':len(manifest['files']),
               'source':'isolated-candidate' if candidate else 'approved-release',
               'production_approved':not candidate}

@@ -35,6 +35,11 @@ jobs:
         env:
           CHELM_PROVIDER_HARNESS_ROOT: ../sqlite-harness
         run: node tools/run-tests.mjs --file tests/conformance/sqlite-memory-provider.test.mjs --label sqlite --report dist/sqlite
+      - name: Verify bidirectional migration, runtime activation and crash recovery
+        env:
+          CHELM_HARNESS_ROOT: ../sqlite-harness
+          CHELM_PROVIDER_HARNESS_ROOT: ../sqlite-harness
+        run: node tools/run-tests.mjs --file tests/conformance/memory-migration.test.mjs --label migration --report dist/sqlite
       - name: Measure indexed reads, audits and complete-cycle publication
         run: node tools/benchmark-sqlite-provider.mjs --harness ../sqlite-harness --output dist/sqlite/capacity.json
       - uses: actions/upload-artifact@v7.0.2

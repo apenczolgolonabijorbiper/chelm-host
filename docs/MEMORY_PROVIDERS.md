@@ -3,14 +3,14 @@
 Chelm 1.3.0 supports host-owned JSON/Git provider selection with published
 Harness releases explicitly approved for the memory-provider feature in
 `harness-compatibility.json`. Config-2 and config-3 selections both check the
-selected release identity and contracts. The deterministic reference is still
-0.13.0 in `compatibility.json` and `provider-compatibility.json`. See
+selected release identity and contracts. The deterministic reference is
+0.16.0 in `compatibility.json` and `provider-compatibility.json`. See
 [qualification, tested scope and upgrades](HARNESS_COMPATIBILITY.md).
 Source builds cannot substitute for the release. Provider selection is explicit;
 no consumer runtime is automatically changed. The optional
-[host SQLite storage component](SQLITE_MEMORY_PROVIDER.md) is implemented under
-#35; runtime activation, transport wiring and migration remain gated by #36.
-SQLite is not an accepted runtime selection yet.
+[host SQLite provider](SQLITE_MEMORY_PROVIDER.md) is implemented under #35.
+[Verified migration and runtime activation](MEMORY_MIGRATION.md) are explicit
+owner operations under #36. A provider-name edit cannot select a SQLite runtime.
 
 ## Ownership and integration
 
@@ -148,5 +148,6 @@ release requires every platform and deployment check to pass.
 See `MEMORY_PROVIDER_ACCEPTANCE.md` for observed evidence and remaining gates.
 Phase A is independently scoped from optional SQLite #35 and migration #36.
 The optional SQLite storage component has its own conformance and capacity
-evidence. Runtime activation/migration remain disabled under #36; no
-migration/cutover acceptance is claimed.
+evidence. Migration/runtime lifecycle checks and their observed platform
+status are documented in MEMORY_MIGRATION.md and ACCEPTANCE.md. No consumer
+migration or deployment is implied.

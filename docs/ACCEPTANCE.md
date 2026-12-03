@@ -1,3 +1,22 @@
+# Issue #36 implementation candidate — 2026-12-02
+
+[PR #81](https://github.com/apenczolgolonabijorbiper/chelm-host/pull/81) adds the
+[verified migration workflow](MEMORY_MIGRATION.md), SQLite runtime lifecycle,
+durable cutover recovery and retained snapshot/receipt provenance. Existing
+consumer runtimes remain unchanged; this is not a published release.
+
+The exact candidate tree passed the deterministic Linux/Node 24 package build:
+**231 host tests, 11 Harness backend tests and 17 downloader tests**, with no
+failures or skips. [Retained evidence](evidence/memory-migration-2026-12-02/README.md)
+identifies source/package hashes and distinguishes scripted fixtures from an LLM
+or deployment run. The dedicated provider/migration workflow includes Windows
+Server 2022, Ubuntu and macOS. Windows Server 2022 and Ubuntu passed the final
+source candidate; macOS remained queued. Full package/IIS checks remain separate
+gates. The initial Windows file-flush failure is retained, with the fix
+and subsequent qualification tracked in PR #81.
+
+---
+
 # 1.5.0 — official Node Harness reference
 
 Official Harness 0.16.0 passed **93/93 Linux qualification cases**, without skips:
