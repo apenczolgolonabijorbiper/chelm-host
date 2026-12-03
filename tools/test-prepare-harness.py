@@ -57,7 +57,8 @@ class PublishedPackageTests(unittest.TestCase):
         files = {'VERSION': b'0.13.0\n', 'docs/example.md': b'Synthetic only.\n'}
         manifest = json.dumps({'schema_version': 1, 'version': '0.13.0', 'files': {k: module.digest(v) for k,v in files.items()}}).encode()
         self.members = [('golem-harness/' + k,v) for k,v in files.items()] + [('golem-harness/RELEASE.json', manifest)]
-        self.pinned = {'version': '0.13.0', 'archive': 'synthetic.zip', 'manifest_sha256': module.digest(manifest)}
+        self.pinned = {'version': '0.13.0', 'archive': 'synthetic.zip', 'manifest_sha256': module.digest(manifest),
+                       'release_url':'https://github.com/example/releases/tag/v0.13.0'}
         self.archive = self.root / 'input.zip'
         self.save(self.members)
 
@@ -79,6 +80,16 @@ class PublishedPackageTests(unittest.TestCase):
         self.archive.write_bytes(self.archive.read_bytes()+b'changed')
         with self.assertRaisesRegex(ValueError, 'archive hash'):module.prepare(self.root / 'out', archive=self.archive)
         self.assertFalse((self.root / 'out').exists())
+
+    def test_retained_archive_keeps_exact_verified_transport_bytes(self):
+        retained = self.root/'artifact/harness.zip'
+        module.prepare(self.root/'out', archive=self.archive, retain_archive=retained)
+        self.assertEqual(retained.read_bytes(), self.archive.read_bytes())
+        self.archive.write_bytes(self.archive.read_bytes()+b'tampered')
+        with self.assertRaisesRegex(ValueError, 'archive hash'):
+            module.prepare(self.root/'corrupt', archive=self.archive,
+                           retain_archive=self.root/'rejected.zip')
+        self.assertFalse((self.root/'rejected.zip').exists())
 
     def test_wrong_manifest_hash_refused(self):
         self.pinned['manifest_sha256'] = '0'*64
@@ -191,6 +202,18 @@ class QualificationTests(unittest.TestCase):
                 helper.main(fixture.root/'out',fixture.archive,proof)
             self.assertEqual(json.loads((fixture.root/'compatibility.json').read_text()),compatibility)
             self.assertFalse((fixture.root/'out').exists())
+            report.update(fixture.pinned);proof.write_text(json.dumps(report))
+            with patch.dict(__import__('os').environ,{'CHELM_VALIDATE_CANDIDATE':''}):
+                with self.assertRaisesRegex(ValueError,'explicitly disposable'):
+                    helper.main(fixture.root/'out',fixture.archive,proof)
+            result=helper.main(fixture.root/'out',fixture.archive,proof)
+            self.assertFalse(result['production_approved'])
+            retained=fixture.root/'dist/harness-reference'
+            self.assertEqual((retained/'harness.zip').read_bytes(),fixture.archive.read_bytes())
+            identity=json.loads((retained/'identity.json').read_text())
+            self.assertTrue(identity['validation_only'])
+            self.assertEqual(identity['source_commit'],pending['source_commit'])
+            self.assertTrue(json.loads((fixture.root/'compatibility.json').read_text())['validation_only'])
 
     def test_ci_only_qualification_cannot_be_promoted(self):
         promoter=self.load('promote-harness')
@@ -212,11 +235,47 @@ class QualificationTests(unittest.TestCase):
             self.assertTrue(result['production_approved'])
             self.assertEqual(result['source'],'approved-release')
             self.assertEqual((fixture.root/'compatibility.json').read_bytes(),before)
-            self.assertFalse((fixture.root/'dist').exists())
+            retained=fixture.root/'dist/harness-reference'
+            self.assertEqual((retained/'harness.zip').read_bytes(),fixture.archive.read_bytes())
+            self.assertEqual(json.loads((retained/'identity.json').read_text()),result)
+            # Downstream Windows checks use the same bytes with no network or
+            # candidate override, and do not mutate production approval pins.
+            with patch.object(helper.prepare,'download',side_effect=AssertionError('network forbidden')):
+                offline=helper.main(fixture.root/'offline',retained/'harness.zip',retained/'identity.json')
+                self.assertEqual(offline,result)
+                self.assertEqual((fixture.root/'offline/docs/example.md').read_bytes(),b'Synthetic only.\n')
             fixture.archive.write_bytes(fixture.archive.read_bytes()+b'tampered')
             with self.assertRaisesRegex(ValueError,'archive hash mismatch'):
                 helper.main(fixture.root/'corrupt')
             self.assertFalse((fixture.root/'corrupt').exists())
+
+    def test_ci_explicit_reference_rejects_bad_identity_bytes_or_missing_pair_without_network(self):
+        helper=self.load('prepare-ci-harness')
+        fixture=PublishedPackageTests('test_extract_exact_bytes_and_refuse_existing_destination')
+        fixture.setUp();self.addCleanup(fixture.doCleanups)
+        report={**fixture.pinned,'release_url':'synthetic-release','production_approved':True}
+        fixture.pinned['release_url']=report['release_url']
+        before=json.dumps({'published_harness':fixture.pinned})
+        (fixture.root/'compatibility.json').write_text(before)
+        proof=fixture.root/'identity.json'
+        with patch.object(helper,'ROOT',fixture.root),patch.object(helper.prepare,'ROOT',fixture.root), \
+             patch.object(helper.prepare,'download',side_effect=AssertionError('network forbidden')):
+            for archive,identity in [(fixture.archive,None),(None,proof)]:
+                with self.assertRaisesRegex(ValueError,'supplied together'):
+                    helper.main(fixture.root/'out',archive,identity)
+            for changes in [{'validation_only':True},{'production_approved':False},
+                            {'version':'9.9.9'},{'archive_sha256':'0'*64},{'manifest_sha256':'0'*64}]:
+                proof.write_text(json.dumps({**report,**changes}))
+                with self.assertRaisesRegex(ValueError,'approved release'):
+                    helper.main(fixture.root/'out',fixture.archive,proof)
+            proof.write_text(json.dumps(report))
+            fixture.archive.write_bytes(fixture.archive.read_bytes()+b'tampered')
+            with self.assertRaisesRegex(ValueError,'archive hash mismatch'):
+                helper.main(fixture.root/'out',fixture.archive,proof)
+            with self.assertRaises(FileNotFoundError):
+                helper.main(fixture.root/'out',fixture.root/'missing.zip',proof)
+            self.assertFalse((fixture.root/'out').exists())
+            self.assertEqual((fixture.root/'compatibility.json').read_text(),before)
 
 if __name__ == '__main__':
     unittest.main()

@@ -79,9 +79,9 @@ jobs:
           if python -c "import json,sys; sys.exit(0 if json.load(open('compatibility.json')).get('pending_reference') else 1)"; then
             python tools/prepare-ci-harness.py --destination ../harness-reference
             pending_version=$(python -c "import json; print(json.load(open('compatibility.json'))['pending_reference']['version'])")
-            args=(--reference-archive dist/harness-candidate.zip)
+            args=(--reference-archive dist/harness-reference/harness.zip)
             if [[ "$SELECTED_VERSION" == "$pending_version" ]]; then
-              args+=(--archive dist/harness-candidate.zip)
+              args+=(--archive dist/harness-reference/harness.zip)
             fi
           fi
           if [[ -n "$ARTIFACT_ID" && "$SELECTED_VERSION" == "$CANDIDATE" ]]; then
