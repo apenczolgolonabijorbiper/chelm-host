@@ -56,7 +56,7 @@ jobs:
           name: chelm-release
           path: dist
       - name: Verify published Harness
-        run: python tools/prepare-ci-harness.py --destination ../harness-release --archive dist/harness-candidate.zip --identity dist/node-reference.json
+        run: python tools/prepare-ci-harness.py --destination ../harness-release --archive dist/harness-reference/harness.zip --identity dist/harness-reference/identity.json
       - name: Verify packaged Chelm on Windows
         id: packaged
         shell: powershell

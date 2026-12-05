@@ -161,3 +161,19 @@ sqliteTest('unknown database formats are refused without modifying user tables',
   const check=new DatabaseSync(database);assert.equal(check.prepare('SELECT value FROM unrelated').get().value,'keep');
   assert.equal(check.prepare('PRAGMA journal_mode').get().journal_mode,'delete');check.close();
 });
+
+sqliteTest('standalone online backup includes committed WAL pages, all snapshots and durable receipts',async t=>{
+  const f=await fixture(t),memory=createMemory(f.host.provider),meta=await memory.open();
+  const change=changeFor(meta,await contract.records(f.host.provider,meta.snapshot_id,'observations'));f.host.reserve(change);
+  const receipt=await memory.publish(await memory.prepare(change));
+  const destination=path.join(path.dirname(f.database),'standalone.sqlite'),backup=f.host.backup(destination);
+  assert.match(backup.sha256,/^[a-f0-9]{64}$/);
+  const restored=await createSqliteMemoryProvider({...f.options,database:destination});
+  try{
+    assert.deepEqual(restored.snapshots(),f.host.snapshots());
+    const m=createMemory(restored.provider);assert.equal((await m.recover(change.idempotency_key)).snapshot_id,receipt.snapshot_id);
+    assert.deepEqual(await m.audit(receipt.snapshot_id),[]);
+    assert.equal((await m.read(meta.snapshot_id,'claims','clm-old')).status,'active');
+    assert.equal((await m.read(receipt.snapshot_id,'claims','clm-old')).status,'superseded');
+  }finally{restored.close();}
+});
